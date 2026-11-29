@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recôncavo Culinária | Gastronomia Baiana em Salvador</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Google (Playfair Display & Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            terracotta: '#C85A32',
+                            terracottaDark: '#9E3C1B',
+                            amber: '#E59B28',
+                            yellowBg: '#F3E5C8',
+                            woodDark: '#3D2314',
+                            woodLight: '#8C5A3C',
+                            leafGreen: '#2D5A39',
+                            warmWhite: '#FDFBF7'
+                        }
+                    },
+                    fontFamily: {
+                        title: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FDFBF7;
+            color: #3D2314;
+        }
+        .font-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3E5C8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C85A32;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-terracotta selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-brand-woodDark text-brand-yellowBg text-xs md:text-sm py-2 px-4 text-center font-medium flex justify-between items-center max-w-full overflow-hidden">
+        <div class="container mx-auto flex justify-between items-center">
+            <span class="flex items-center gap-2">
+                <i class="fa-solid fa-clock text-brand-amber">
+                </i> Horário: Terça a Domingo, das 12:00 às 22:00
+            </span>
+            <div class="hidden md:flex items-center gap-4">
+                <span class="flex items-center gap-1 text-amber-400">
+                    <i class="fa-solid fa-star">
+                    </i> 4.8★ no Google (815 avaliações)
+                </span>
+                <span class="text-xs opacity-70">|</span>
+                <span><i class="fa-solid fa-location-dot text-brand-terracotta">
+                </i> Pelourinho / Centro Histórico - Salvador, BA</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-brand-warmWhite/95 backdrop-blur-md border-b border-amber-900/10 shadow-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-title text-2xl font-bold shadow-md group-hover:scale-105 transition-transform">
+                    R
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-title text-xl md:text-2xl font-bold text-brand-woodDark leading-none">Recôncavo</span>
+                    <span class="text-xs uppercase tracking-widest text-brand-terracotta font-semibold mt-0.5">Culinária Baiana</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-brand-woodDark">
+                <a href="#inicio" class="hover:text-brand-terracotta transition-colors py-1">Início</a>
+                <a href="#sobre" class="hover:text-brand-terracotta transition-colors py-1">Sobre Nós</a>
+                <a href="#cardapio" class="hover:text-brand-terracotta transition-colors py-1">Cardápio</a>
+                <a href="#ambiente" class="hover:text-brand-terracotta transition-colors py-1">Ambiente & Fotos</a>
+                <a href="#contato" class="hover:text-brand-terracotta transition-colors py-1">Localização & Contato</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="#reserva" class="bg-brand-terracotta hover:bg-brand-terracottaDark text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-lg">
+                    </i>
+                    <span>Reservar Mesa</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-brand-woodDark p-2 focus:outline-none" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars text-2xl">
+                </i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-warmWhite border-b border-amber-900/10 px-6 py-6 transition-all duration-300">
+            <div class="flex flex-col gap-4 font-semibold text-brand-woodDark">
+                <a href="#inicio" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Início</a>
+                <a href="#sobre" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Sobre Nós</a>
+                <a href="#cardapio" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Cardápio</a>
+                <a href="#ambiente" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Ambiente & Fotos</a>
+                <a href="#contato" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Localização & Contato</a>
+                <a href="#reserva" class="mobile-link bg-brand-terracotta text-white text-center py-3 rounded-xl mt-2 font-bold flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl">
+                    </i> Reservar via WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative min-h-[90vh] flex items-center bg-brand-woodDark text-white overflow-hidden">
+        <!-- Background Overlay Image -->
+        <div class="absolute inset-0 z-0 opacity-40 mix-blend-overlay">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1920" alt="Ambiente Rústico Baiano" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-woodDark via-brand-woodDark/80 to-transparent z-10">
+        </div>
+
+        <div class="container mx-auto px-4 md:px-8 py-20 relative z-20 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 bg-brand-terracotta/30 border border-brand-amber/40 text-brand-yellowBg px-4 py-1.5 rounded-full text-sm font-medium backdrop-blur-sm">
+                    <i class="fa-solid fa-pepper-hot text-brand-amber">
+                    </i> Sabores autênticos do Recôncavo Baiano
+                </div>
+                <h1 class="font-title text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                    Gastronomia baiana com <span class="text-brand-amber italic font-normal">afeto, conforto</span> e tradição.
+                </h1>
+                <p class="text-lg md:text-xl text-stone-300 max-w-2xl font-light leading-relaxed">
+                    Venha saborear moquecas servidas fervilhando na panela de barro e feijoadas completas no nosso aconchegante deck arborizado no coração de Salvador.
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#cardapio" class="bg-brand-amber hover:bg-amber-600 text-brand-woodDark font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-3">
+                        <span>Ver Cardápio Completo</span>
+                        <i class="fa-solid fa-utensils">
+                        </i>
+                    </a>
+                    <a href="#reserva" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-8 py-4 rounded-full backdrop-blur-md transition-all duration-300 flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-lg text-emerald-400">
+                        </i>
+                        <span>Fazer Reserva</span>
+                    </a>
+                </div>
+
+                <!-- Highlights Badge -->
+                <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg">
+                    <div class="flex flex-col">
+                        <span class="font-title text-2xl md:text-3xl font-bold text-brand-amber">4.8★</span>
+                        <span class="text-xs text-stone-300">815+ Avaliações</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-title text-2xl md:text-3xl font-bold text-brand-amber">100%</span>
+                        <span class="text-xs text-stone-300">Ingredientes Locais</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-title text-2xl md:text-3xl font-bold text-brand-amber">Deck</span>
+                        <span class="text-xs text-stone-300">Ao Ar Livre</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image Frame / Visual Showcase -->
+            <div class="lg:col-span-5 relative hidden lg:block">
+                <div class="relative mx-auto max-w-md">
+                    <!-- Main Frame -->
+                    <div class="relative z-10 rounded-3xl overflow-hidden border-4 border-brand-amber/30 shadow-2xl bg-brand-woodDark">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" alt="Moqueca Baiana em Panela de Barro" class="w-full h-[450px] object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- Badge Overlay -->
+                    <div class="absolute -bottom-6 -left-6 z-20 bg-brand-warmWhite text-brand-woodDark p-4 rounded-2xl shadow-xl border border-amber-900/10 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-brand-terracotta/20 text-brand-terracotta flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-heart">
+                            </i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Feijoada & Moqueca</p>
+                            <p class="text-xs text-stone-600">Servidas na Panela de Barro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS / NOSSA HISTÓRIA -->
+    <section id="sobre" class="py-20 bg-brand-warmWhite">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Visual Gallery Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-lg h-56 bg-amber-100">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600" alt="Mesa de Madeira no Deck" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg h-40 bg-amber-100">
+                            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600" alt="Prato Típico" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="rounded-2xl overflow-hidden shadow-lg h-40 bg-amber-100">
+                            <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&q=80&w=600" alt="Ambiente Aconchegante" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg h-56 bg-amber-100">
+                            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=600" alt="Atendimento e Hospitalidade" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="space-y-6">
+                    <div class="inline-block text-brand-terracotta font-semibold text-sm uppercase tracking-wider">
+                        Tradição & Hospitalidade Baiana
+                    </div>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-brand-woodDark leading-tight">
+                        Um refúgio gastronômico arborizado no coração de Salvador
+                    </h2>
+                    <p class="text-stone-700 leading-relaxed">
+                        No <strong>Recôncavo Culinária</strong>, resgatamos o tempero ancestral da Bahia com ingredientes selecionados, dendê puro, pimentas aromáticas e peixes sempre frescos. Nosso espaço foi pensado para oferecer uma experiência afetiva memorável.
+                    </p>
+                    <p class="text-stone-700 leading-relaxed">
+                        Desfrute de nossas mesas em madeira rústica dispostas em uma varanda coberta com pergolado e um pátio ensolarado rodeado de vegetação tropical. Um lugar único que reúne boa gastronomia, conforto e a verdadeira alma soteropolitana.
+                    </p>
+
+                    <!-- Feature Pillars -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-900/5">
+                            <div class="w-10 h-10 rounded-full bg-brand-terracotta/10 text-brand-terracotta flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-bowl-food">
+                                </i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-woodDark text-sm">Panela de Barro</h4>
+                                <p class="text-xs text-stone-600">Pratos servidos quentes, preservando aroma e sabor original.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-900/5">
+                            <div class="w-10 h-10 rounded-full bg-brand-leafGreen/10 text-brand-leafGreen flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-tree">
+                                </i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-woodDark text-sm">Deck Aberto & Arborizado</h4>
+                                <p class="text-xs text-stone-600">Ambiente ventilado, fresco e perfeito para momentos em família.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Rating Snippet -->
+                    <div class="bg-brand-yellowBg/60 p-4 rounded-2xl border border-amber-900/10 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="text-amber-500 text-xl flex">
+                                <i class="fa-solid fa-star">
+                                </i>
+                                <i class="fa-solid fa-star">
+                                </i>
+                                <i class="fa-solid fa-star">
+                                </i>
+                                <i class="fa-solid fa-star">
+                                </i>
+                                <i class="fa-solid fa-star">
+                                </i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-brand-woodDark block text-sm">4.8 / 5.0 no Google Maps</span>
+                                <span class="text-xs text-stone-600">Baseado em 815 avaliações reais de clientes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDÁPIO INTERATIVO -->
+    <section id="cardapio" class="py-20 bg-brand-yellowBg/30">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-brand-terracotta font-semibold text-sm uppercase tracking-wider">Nosso Menu</span>
+                <h2 class="font-title text-3xl sm:text-4xl font-bold text-brand-woodDark">Especialidades do Recôncavo</h2>
+                <p class="text-stone-600">Todos os pratos acompanham o carinho da culinária baiana e ingredientes rigorosamente selecionados.</p>
+                
+                <!-- Menu Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 pt-6" id="menu-tabs">
+                    <button onclick="filterMenu('moquecas')" class="tab-btn active bg-brand-terracotta text-white font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 shadow-md">
+                        <i class="fa-solid fa-fire-burner mr-1">
+                        </i> Moquecas
+                    </button>
+                    <button onclick="filterMenu('tradicionais')" class="tab-btn bg-white hover:bg-brand-amber hover:text-white text-brand-woodDark font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 border border-amber-900/10">
+                        <i class="fa-solid fa-utensils mr-1">
+                        </i> Pratos Tradicionais
+                    </button>
+                    <button onclick="filterMenu('acompanhamentos')" class="tab-btn bg-white hover:bg-brand-amber hover:text-white text-brand-woodDark font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 border border-amber-900/10">
+                        <i class="fa-solid fa-mortar-pestle mr-1">
+                        </i> Acompanhamentos
+                    </button>
+                    <button onclick="filterMenu('bebidas')" class="tab-btn bg-white hover:bg-brand-amber hover:text-white text-brand-woodDark font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 border border-amber-900/10">
+                        <i class="fa-solid fa-glass-water mr-1">
+                        </i> Sobremesas & Drinks
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Grid Container -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-container">
+                
+                <!-- MOQUECAS -->
+                <div class="menu-item moquecas bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600" alt="Moqueca Mista de Camarão e Peixe" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-brand-terracotta text-white font-bold text-xs px-3 py-1 rounded-full shadow">Servindo 2 Pessoas</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Moqueca Mista Especial</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 145,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Peixe fresco do dia e camarões selecionados, cozidos no leite de coco artesanal, dendê da terra, pimentões e coentro fresco.
+                        </p>
+                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <span>Acompanha vatapá, farofa e pirão.</span>
+                            <button onclick="fazerPedidoPrato('Moqueca Mista Especial')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
+                                Pedir <i class="fa-brands fa-whatsapp">
+                                </i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item moquecas bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=600" alt="Moqueca de Camarão" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-brand-terracotta text-white font-bold text-xs px-3 py-1 rounded-full shadow">Mais Pedido</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Moqueca de Camarão</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 138,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Camarões GG suculentos preparados na tradicional panela de barro com tempero baiano autêntico.
+                        </p>
+                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <span>Acompanha arroz branco, vatapá e pirão.</span>
+                            <button onclick="fazerPedidoPrato('Moqueca de Camarão')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
+                                Pedir <i class="fa-brands fa-whatsapp">
+                                </i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item moquecas bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=600" alt="Moqueca de Peixe em Postas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Moqueca de Posta de Peixe</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 120,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Postas nobres de peixe da costa baiana grelhadas e finalizadas com molho rico de tomates e dendê.
+                        </p>
+                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <span>Servindo 2 pessoas generosamente.</span>
+                            <button onclick="fazerPedidoPrato('Moqueca de Posta de Peixe')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
+                                Pedir <i class="fa-brands fa-whatsapp">
+                                </i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRADICIONAIS -->
+                <div class="menu-item adicionais tradicionais hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600" alt="Feijoada Baiana Completa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-brand-woodDark text-white font-bold text-xs px-3 py-1 rounded-full shadow">Servida em Panela de Barro</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Feijoada Baiana Completa</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 98,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Feijão preto encorpado com pertences selecionados, acompanhada de arroz soltinho, couve refogada no alho, farofa de manteiga e torresmo crocante.
+                        </p>
+                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <span>Acompanha laranja e molho de pimenta caseiro.</span>
+                            <button onclick="fazerPedidoPrato('Feijoada Baiana Completa')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
+                                Pedir <i class="fa-brands fa-whatsapp">
+                                </i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item adicionais tradicionais hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&q=80&w=600" alt="Bobó de Camarão" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Bobó de Camarão Autêntico</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 130,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Creme aveludado de mandioca com leite de coco, azeite de dendê e camarões frescos salteados no alho.
+                        </p>
+                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <span>Acompanha arroz de coco e farofa de dendê.</span>
+                            <button onclick="fazerPedidoPrato('Bobó de Camarão Autêntico')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
+                                Pedir <i class="fa-brands fa-whatsapp">
+                                </i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item adicionais tradicionais hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600" alt="Ensopado Baiano" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Ensopado de Peixe com Camarão</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 115,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Versão suave da moqueca sem adição de azeite de dendê, cozida em caldo de legumes aromático e leite de coco leve.
+                        </p>
+                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <span>Opção leve e saborosa. Servindo 2 pessoas.</span>
+                            <button onclick="fazerPedidoPrato('Ensopado de Peixe com Camarão')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
+                                Pedir <i class="fa-brands fa-whatsapp">
+                                </i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACOMPANHAMENTOS -->
+                <div class="menu-item adicionais acompanhamentos hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&q=80&w=600" alt="Vatapá e Caruru" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Porção de Vatapá da Casa</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 28,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Vatapá cremoso de pão com castanhas, amendoim, camarão seco e aquele toque sutil de dendê.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="menu-item adicionais acompanhamentos hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=600" alt="Caruru Tradicional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Porção de Caruru Tradicional</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 28,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Quiabo cortado bem fininho cozido com castanhas, camarão seco artesanal e temperos verdes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="menu-item adicionais acompanhamentos hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&q=80&w=600" alt="Farofa de Dendê e Pirão" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Farofa de Dendê & Pirão</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 22,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Farinha de mandioca torradinha no azeite de dendê acompanhada de pirão aveludado do próprio caldo de peixe.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- BEBIDAS E SOBREMESAS -->
+                <div class="menu-item adicionais bebidas hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=600" alt="Caipirinha de Frutas Tropicais" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Caipirinha do Recôncavo</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 26,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Cachaça artesanal baiana com opções de limão, maracujá, cacau ou fruta da estação.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="menu-item adicionais bebidas hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&q=80&w=600" alt="Cocada Baiana Cremosa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Cocada Mole com Sorvete</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 24,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Cocada artesanal morninha de coco fresco acompanhada de sorvete de tapioca ou creme.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="menu-item adicionais bebidas hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=600" alt="Suco Natural de Frutas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Sucos Naturais da Terra</h3>
+                            <span class="font-bold text-brand-terracotta text-lg">R$ 14,00</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Cajá, umbu, graviola, cupuaçu ou maracujá preparados na hora.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AMBIENTE & GALERIA -->
+    <section id="ambiente" class="py-20 bg-brand-warmWhite">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-brand-terracotta font-semibold text-sm uppercase tracking-wider">Nosso Espaço</span>
+                <h2 class="font-title text-3xl sm:text-4xl font-bold text-brand-woodDark">Deck ao Ar Livre & Pergolado</h2>
+                <p class="text-stone-600">Um ambiente acolhedor com pergolados em madeira, iluminação aconchegante e contato direto com a natureza.</p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Outdoor Terrace -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-lg bg-stone-200 h-80">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800" alt="Varanda Aconchegante com Pergolado" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-woodDark/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-title text-xl font-bold">Varanda de Madeira</h4>
+                        <p class="text-xs text-stone-200">Pergolado com cobertura transparente e luminárias artesanais</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Louça de Barro -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-lg bg-stone-200 h-80">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" alt="Louças de Barro e Gastronomia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-woodDark/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-title text-xl font-bold">Tradição das Panelas de Barro</h4>
+                        <p class="text-xs text-stone-200">Pratos servidos mantendo o calor e sabor autênticos</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Pátio Aberto -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-lg bg-stone-200 h-80">
+                    <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&q=80&w=800" alt="Pátio Arborizado" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-woodDark/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-title text-xl font-bold">Pátio Ensolarado</h4>
+                        <p class="text-xs text-stone-200">Mesas de ferro e madeira sob sombra de árvores tropicais</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVAS & LOCALIZAÇÃO -->
+    <section id="reserva" class="py-20 bg-brand-woodDark text-white relative">
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Form / WhatsApp Direct Booking -->
+                <div class="lg:col-span-6 bg-brand-warmWhite text-brand-woodDark p-8 md:p-10 rounded-3xl shadow-2xl border border-amber-900/10">
+                    <div class="space-y-3 mb-6">
+                        <span class="text-brand-terracotta font-bold text-xs uppercase tracking-wider">Garanta sua Mesa</span>
+                        <h3 class="font-title text-2xl md:text-3xl font-bold">Faça sua Reserva no WhatsApp</h3>
+                        <p class="text-stone-600 text-sm">Preencha os dados abaixo e envie diretamente para o nosso atendimento no WhatsApp.</p>
+                    </div>
+
+                    <form id="whatsappForm" onsubmit="handleReservation(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Seu Nome Completo</label>
+                            <input type="text" id="resNome" required placeholder="Ex: Chirley com C" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Data</label>
+                                <input type="date" id="resData" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Horário</label>
+                                <select id="resHora" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm bg-white">
+                                    <option value="12:30">12:30</option>
+                                    <option value="13:30">13:30</option>
+                                    <option value="14:30">14:30</option>
+                                    <option value="18:30">18:30</option>
+                                    <option value="19:30">19:30</option>
+                                    <option value="20:30">20:30</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Nº de Pessoas</label>
+                                <select id="resPessoas" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm bg-white">
+                                    <option value="2 Pessoas">2 Pessoas</option>
+                                    <option value="4 Pessoas">4 Pessoas</option>
+                                    <option value="6 Pessoas">6 Pessoas</option>
+                                    <option value="Grupo / Família (8+)">Grupo (8+)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Preferência</label>
+                                <select id="resEspaco" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm bg-white">
+                                    <option value="Deck ao Ar Livre">Deck ao Ar Livre</option>
+                                    <option value="Varanda Coberta">Varanda Coberta</option>
+                                    <option value="Indiferente">Tanto faz</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Observações (Opcional)</label>
+                            <input type="text" id="resObs" placeholder="Ex: Aniversário, mesa perto das plantas..." class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm">
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm mt-4">
+                            <i class="fa-brands fa-whatsapp text-xl">
+                            </i> Enviar Reserva por WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact & Map Info -->
+                <div id="contato" class="lg:col-span-6 space-y-8">
+                    <div>
+                        <span class="text-brand-amber font-semibold text-sm uppercase tracking-wider">Onde Encontrar</span>
+                        <h2 class="font-title text-3xl sm:text-4xl font-bold mt-2">Venha nos visitar em Salvador</h2>
+                        <p class="text-stone-300 mt-2 text-sm leading-relaxed">
+                            Estamos localizados no coração da cidade, em um ambiente calmo, seguro e pronto para te acolher com a melhor culinária baiana.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-terracotta/20 text-brand-amber flex items-center justify-center shrink-0 text-xl border border-brand-amber/20">
+                                <i class="fa-solid fa-location-dot">
+                                </i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Endereço</h4>
+                                <p class="text-stone-300 text-sm">Rua das Flores, Centro Histórico (Próximo ao Pelourinho)</p>
+                                <p class="text-stone-400 text-xs mt-0.5">Salvador - BA, 40020-000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-terracotta/20 text-brand-amber flex items-center justify-center shrink-0 text-xl border border-brand-amber/20">
+                                <i class="fa-solid fa-clock">
+                                </i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Horário de Funcionamento</h4>
+                                <p class="text-stone-300 text-sm">Terça a Domingo: 12:00 às 22:00</p>
+                                <p class="text-emerald-400 text-xs font-semibold mt-0.5"><i class="fa-solid fa-circle text-[8px] mr-1">
+                                </i> Aberto para Almoço e Jantar</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-terracotta/20 text-brand-amber flex items-center justify-center shrink-0 text-xl border border-brand-amber/20">
+                                <i class="fa-solid fa-phone">
+                                </i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Telefone & Contato</h4>
+                                <p class="text-stone-300 text-sm">(71) 99876-5432 / (71) 3321-0000</p>
+                                <p class="text-stone-400 text-xs mt-0.5">Atendimento rápido por WhatsApp</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Interactive Map Card -->
+                    <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-amber text-brand-woodDark flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-map-location-dot">
+                                </i>
+                            </div>
+                            <div>
+                                <span class="text-sm font-bold block">Abrir no Google Maps</span>
+                                <span class="text-xs text-stone-400">Rotas e navegação GPS</span>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-white/20 transition-all">
+                            Ver Rota
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AVALIAÇÕES DE CLIENTES -->
+    <section class="py-20 bg-brand-yellowBg/20">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-brand-terracotta font-semibold text-sm uppercase tracking-wider">Opinião dos Clientes</span>
+                <h2 class="font-title text-3xl sm:text-4xl font-bold text-brand-woodDark">O que dizem sobre nós</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-amber-900/5 space-y-4">
+                    <div class="flex items-center gap-1 text-amber-500 text-sm">
+                        <i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i>
+                    </div>
+                    <p class="text-stone-700 text-sm italic">
+                        "A melhor moqueca mista que já comi em Salvador! O ambiente ao ar livre com o pergolado de madeira é perfeito para almoçar sem pressa. Atendimento nota 10!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-stone-100">
+                        <div class="w-9 h-9 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-bold text-sm">
+                            C
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-brand-woodDark">Chirley com C</p>
+                            <p class="text-[10px] text-stone-500">Avaliação do Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-amber-900/5 space-y-4">
+                    <div class="flex items-center gap-1 text-amber-500 text-sm">
+                        <i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i>
+                    </div>
+                    <p class="text-stone-700 text-sm italic">
+                        "A feijoada servida na panela de barro é fantástica. Ambiente super acolhedor, ventilado e arborizado. Dá vontade de ficar o dia todo conversando."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-stone-100">
+                        <div class="w-9 h-9 rounded-full bg-brand-amber text-brand-woodDark flex items-center justify-center font-bold text-sm">
+                            R
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-brand-woodDark">Rafael Medeiros</p>
+                            <p class="text-[10px] text-stone-500">Avaliação do Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-amber-900/5 space-y-4">
+                    <div class="flex items-center gap-1 text-amber-500 text-sm">
+                        <i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i><i class="fa-solid fa-star">
+                        </i>
+                    </div>
+                    <p class="text-stone-700 text-sm italic">
+                        "Lugar encantador! Comida baiana com tempero equilibrado, farofa de dendê crocante e batidas artesanais deliciosas. Super recomendo a visita!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-stone-100">
+                        <div class="w-9 h-9 rounded-full bg-brand-leafGreen text-white flex items-center justify-center font-bold text-sm">
+                            A
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-brand-woodDark">Ana Paula Souza</p>
+                            <p class="text-[10px] text-stone-500">Avaliação do Google</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-woodDark text-white border-t border-white/10 pt-16 pb-8">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Brand Info -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-title text-xl font-bold">
+                            R
+                        </div>
+                        <span class="font-title text-2xl font-bold">Recôncavo</span>
+                    </div>
+                    <p class="text-stone-400 text-xs leading-relaxed">
+                        A autêntica gastronomia baiana reunida em um espaço rústico, verde e acolhedor em Salvador.
+                    </p>
+                    <!-- Social Icons -->
+                    <div class="flex gap-3 text-stone-300">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-terracotta transition-colors" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram">
+                            </i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-terracotta transition-colors" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f">
+                            </i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-terracotta transition-colors" aria-label="TripAdvisor">
+                            <i class="fa-solid fa-umbrella-beach">
+                            </i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-sm text-brand-amber uppercase tracking-wider">Navegação</h4>
+                    <ul class="space-y-2 text-xs text-stone-300">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                        <li><a href="#cardapio" class="hover:text-white transition-colors">Nosso Cardápio</a></li>
+                        <li><a href="#ambiente" class="hover:text-white transition-colors">Fotos do Ambiente</a></li>
+                        <li><a href="#reserva" class="hover:text-white transition-colors">Reservar Mesa</a></li>
+                    </ul>
+                </div>
+
+                <!-- Specialities -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-sm text-brand-amber uppercase tracking-wider">Especialidades</h4>
+                    <ul class="space-y-2 text-xs text-stone-300">
+                        <li>Moquecas de Peixe e Camarão</li>
+                        <li>Feijoada Baiana em Panela de Barro</li>
+                        <li>Bobó de Camarão Cremoso</li>
+                        <li>Vatapá e Caruru da Casa</li>
+                        <li>Cocada Mole com Sorvete</li>
+                    </ul>
+                </div>
+
+                <!-- Address -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-sm text-brand-amber uppercase tracking-wider">Endereço</h4>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        Rua das Flores, Centro Histórico<br>
+                        Salvador - Bahia<br>
+                        CEP: 40020-000
+                    </p>
+                    <p class="text-xs text-brand-amber font-semibold pt-2">
+                        Reservas: (71) 99876-5432
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Disclaimer -->
+            <div class="pt-8 text-center text-xs text-stone-400 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 Recôncavo Culinária - Salvador, BA. Todos os direitos reservados.</p>
+                <p class="text-stone-500">Desenvolvido para oferecer conforto e boa gastronomia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Menu Toggle logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close Mobile Menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Cardápio Filtering Functionality
+        function filterMenu(category) {
+            // Update Active Button Style
+            const buttons = document.querySelectorAll('#menu-tabs button');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-terracotta', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-brand-woodDark');
+            });
+
+            event.currentTarget.classList.remove('bg-white', 'text-brand-woodDark');
+            event.currentTarget.classList.add('bg-brand-terracotta', 'text-white', 'shadow-md');
+
+            // Show / Hide Menu Items
+            const allItems = document.querySelectorAll('.menu-item');
+            allItems.forEach(item => {
+                if (item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // WhatsApp Reservation Redirect
+        function handleReservation(event) {
+            event.preventDefault();
+            
+            const nome = document.getElementById('resNome').value;
+            const data = document.getElementById('resData').value;
+            const hora = document.getElementById('resHora').value;
+            const pessoas = document.getElementById('resPessoas').value;
+            const espaco = document.getElementById('resEspaco').value;
+            const obs = document.getElementById('resObs').value;
+
+            const mensagem = `Olá! Gostaria de fazer uma reserva no *Recôncavo Culinária*:\n\n` +
+                             `👤 *Nome:* ${nome}\n` +
+                             `📅 *Data:* ${data}\n` +
+                             `⏰ *Horário:* ${hora}\n` +
+                             `👥 *Quantidade:* ${pessoas}\n` +
+                             `🪑 *Preferência:* ${espaco}\n` +
+                             (obs ? `📝 *Obs:* ${obs}` : '');
+
+            const whatsappUrl = `https://wa.me/5571998765432?text=${encodeURIComponent(mensagem)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Direct item order via WhatsApp
+        function fazerPedidoPrato(nomePrato) {
+            const mensagem = `Olá! Gostaria de consultar a disponibilidade do prato: *${nomePrato}* no *Recôncavo Culinária*.`;
+            const whatsappUrl = `https://wa.me/5571998765432?text=${encodeURIComponent(mensagem)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Set default date picker to tomorrow
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('resData').value = tomorrow.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>
