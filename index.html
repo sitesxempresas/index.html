@@ -1,17 +1,19 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recôncavo Culinária | Gastronomia Baiana em Salvador</title>
+    <title>Oficina Mecânica 1422 | Atendimento Express &amp; Serviços</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fontes Google (Playfair Display & Plus Jakarta Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -19,976 +21,1295 @@
                 extend: {
                     colors: {
                         brand: {
-                            terracotta: '#C85A32',
-                            terracottaDark: '#9E3C1B',
-                            amber: '#E59B28',
-                            yellowBg: '#F3E5C8',
-                            woodDark: '#3D2314',
-                            woodLight: '#8C5A3C',
-                            leafGreen: '#2D5A39',
-                            warmWhite: '#FDFBF7'
+                            orange: '#FF5500',
+                            orangeDark: '#C83700',
+                            orangeLight: '#FF7733',
+                            dark: '#0F0F11',
+                            card: '#18181C',
+                            border: '#2A2A32',
+                            admin: '#1E1E24'
                         }
                     },
                     fontFamily: {
-                        title: ['Playfair Display', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif']
                     }
                 }
             }
-        }
+        };
     </script>
+
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FDFBF7;
-            color: #3D2314;
+        /* Industrial orange gradient & glow effects */
+        .gradient-orange {
+            background: linear-gradient(135deg, #FF5500 0%, #C83700 100%);
         }
-        .font-title {
-            font-family: 'Playfair Display', serif;
+
+        .glow-orange {
+            box-shadow: 0 10px 28px -5px rgba(255, 85, 0, 0.4);
         }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+
+        /* Subtle workshop grid background */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
-        ::-webkit-scrollbar-track {
-            background: #F3E5C8;
+
+        /* Express lift pulse animation */
+        @keyframes pulseExpress {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 85, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 0 10px rgba(255, 85, 0, 0);
+            }
         }
-        ::-webkit-scrollbar-thumb {
-            background: #C85A32;
-            border-radius: 4px;
+
+        .express-pulse {
+            animation: pulseExpress 2.8s ease-in-out infinite;
+        }
+
+        /* Scroll reveal transition */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal transitions */
+        .modal-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .modal-content {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .express-pulse { animation: none; }
+            .reveal-item { opacity: 1; transform: none; transition: none; }
         }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-terracotta selection:text-white">
+<body class="bg-brand-dark text-gray-100 font-sans antialiased selection:bg-brand-orange selection:text-white">
 
-    <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-brand-woodDark text-brand-yellowBg text-xs md:text-sm py-2 px-4 text-center font-medium flex justify-between items-center max-w-full overflow-hidden">
-        <div class="container mx-auto flex justify-between items-center">
-            <span class="flex items-center gap-2">
-                <i class="fa-solid fa-clock text-brand-amber">
-                </i> Horário: Terça a Domingo, das 12:00 às 22:00
-            </span>
-            <div class="hidden md:flex items-center gap-4">
-                <span class="flex items-center gap-1 text-amber-400">
-                    <i class="fa-solid fa-star">
-                    </i> 4.8★ no Google (815 avaliações)
-                </span>
-                <span class="text-xs opacity-70">|</span>
-                <span><i class="fa-solid fa-location-dot text-brand-terracotta">
-                </i> Pelourinho / Centro Histórico - Salvador, BA</span>
+    <!-- Admin Top Bar (Visible only after authenticated login) -->
+    <div id="admin-bar" class="hidden bg-brand-orange text-white font-bold py-2.5 px-4 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-user-shield text-lg"></i>
+                <span>PAINEL ADMINISTRADOR ATIVO — Modo de Edição Liberado</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="btn-open-editor-from-bar" type="button" class="bg-black/25 hover:bg-black/45 text-white px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Editar Conteúdo</span>
+                </button>
+                <button id="btn-save-cloud" type="button" class="bg-black/30 hover:bg-black/50 text-white px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Salvar Dados</span>
+                </button>
+                <button id="btn-logout" type="button" class="bg-black/40 hover:bg-black/60 text-white px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair</span>
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- HEADER / NAVIGATION -->
-    <header class="sticky top-0 z-50 bg-brand-warmWhite/95 backdrop-blur-md border-b border-amber-900/10 shadow-sm transition-all duration-300" id="navbar">
-        <div class="container mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-title text-2xl font-bold shadow-md group-hover:scale-105 transition-transform">
-                    R
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+            <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-xl bg-brand-orange/15 border border-brand-orange/40 flex items-center justify-center text-brand-orange group-hover:border-brand-orange transition-colors">
+                    <i class="fa-solid fa-wrench text-xl"></i>
                 </div>
-                <div class="flex flex-col">
-                    <span class="font-title text-xl md:text-2xl font-bold text-brand-woodDark leading-none">Recôncavo</span>
-                    <span class="text-xs uppercase tracking-widest text-brand-terracotta font-semibold mt-0.5">Culinária Baiana</span>
+                <div class="leading-tight">
+                    <span id="display-brand-name-header" class="block font-heading text-xl sm:text-2xl font-black tracking-wider text-white group-hover:text-brand-orange transition-colors">
+                        1422
+                    </span>
+                    <span class="block text-[11px] font-bold uppercase tracking-widest text-brand-orange">
+                        Oficina Mecânica
+                    </span>
                 </div>
             </a>
 
-            <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-brand-woodDark">
-                <a href="#inicio" class="hover:text-brand-terracotta transition-colors py-1">Início</a>
-                <a href="#sobre" class="hover:text-brand-terracotta transition-colors py-1">Sobre Nós</a>
-                <a href="#cardapio" class="hover:text-brand-terracotta transition-colors py-1">Cardápio</a>
-                <a href="#ambiente" class="hover:text-brand-terracotta transition-colors py-1">Ambiente & Fotos</a>
-                <a href="#contato" class="hover:text-brand-terracotta transition-colors py-1">Localização & Contato</a>
+            <!-- Desktop Navigation -->
+            <nav aria-label="Navegação principal" class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <a href="#inicio" class="text-gray-300 hover:text-brand-orange transition-colors">Início</a>
+                <a href="#express" class="text-gray-300 hover:text-brand-orange transition-colors">Serviços Express</a>
+                <a href="#servicos" class="text-gray-300 hover:text-brand-orange transition-colors">Especialidades</a>
+                <a href="#avaliacoes" class="text-gray-300 hover:text-brand-orange transition-colors">Avaliações</a>
+                <a href="#localizacao" class="text-gray-300 hover:text-brand-orange transition-colors">Contato</a>
             </nav>
 
-            <!-- Actions -->
+            <!-- Desktop Actions -->
             <div class="hidden sm:flex items-center gap-3">
-                <a href="#reserva" class="bg-brand-terracotta hover:bg-brand-terracottaDark text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 transform hover:-translate-y-0.5">
-                    <i class="fa-brands fa-whatsapp text-lg">
-                    </i>
-                    <span>Reservar Mesa</span>
+                <button id="btn-open-login" type="button" class="text-xs font-semibold text-gray-400 hover:text-brand-orange px-3 py-2 rounded-lg border border-brand-border hover:border-brand-orange/50 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-lock text-brand-orange"></i>
+                    <span>Acessar painel administrativo</span>
+                </button>
+
+                <a id="btn-header-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                   class="gradient-orange text-white font-bold text-sm px-4 py-2.5 rounded-xl hover:brightness-110 hover:-translate-y-0.5 transition-all flex items-center gap-2 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span id="display-header-phone">(41) 98866-0131</span>
                 </a>
             </div>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="lg:hidden text-brand-woodDark p-2 focus:outline-none" aria-label="Abrir Menu">
-                <i class="fa-solid fa-bars text-2xl">
-                </i>
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"
+                    class="md:hidden p-2.5 rounded-xl bg-brand-card border border-brand-border text-gray-200 hover:text-brand-orange transition-colors">
+                <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
             </button>
         </div>
 
-        <!-- Mobile Navigation Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-brand-warmWhite border-b border-amber-900/10 px-6 py-6 transition-all duration-300">
-            <div class="flex flex-col gap-4 font-semibold text-brand-woodDark">
-                <a href="#inicio" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Início</a>
-                <a href="#sobre" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Sobre Nós</a>
-                <a href="#cardapio" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Cardápio</a>
-                <a href="#ambiente" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Ambiente & Fotos</a>
-                <a href="#contato" class="mobile-link hover:text-brand-terracotta py-2 border-b border-amber-900/5">Localização & Contato</a>
-                <a href="#reserva" class="mobile-link bg-brand-terracotta text-white text-center py-3 rounded-xl mt-2 font-bold flex justify-center items-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-xl">
-                    </i> Reservar via WhatsApp
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-card border-b border-brand-border px-4 pt-2 pb-6 space-y-2">
+            <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Início</a>
+            <a href="#express" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Serviços Express</a>
+            <a href="#servicos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Especialidades</a>
+            <a href="#avaliacoes" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Avaliações (5,0 ★)</a>
+            <a href="#localizacao" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-brand-dark hover:text-brand-orange transition-colors">Contato e Endereço</a>
+
+            <div class="pt-3 border-t border-brand-border flex flex-col gap-2">
+                <button id="btn-mobile-login" type="button" class="w-full text-center text-xs font-semibold text-gray-300 hover:text-brand-orange py-2.5 rounded-xl border border-brand-border flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-lock text-brand-orange"></i>
+                    <span>Acessar painel administrativo</span>
+                </button>
+                <a id="btn-mobile-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full gradient-orange text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span id="display-mobile-phone">WhatsApp: (41) 98866-0131</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section id="inicio" class="relative min-h-[90vh] flex items-center bg-brand-woodDark text-white overflow-hidden">
-        <!-- Background Overlay Image -->
-        <div class="absolute inset-0 z-0 opacity-40 mix-blend-overlay">
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1920" alt="Ambiente Rústico Baiano" class="w-full h-full object-cover">
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-r from-brand-woodDark via-brand-woodDark/80 to-transparent z-10">
-        </div>
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="relative bg-grid-pattern py-16 sm:py-24 overflow-hidden border-b border-brand-border">
+            <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="container mx-auto px-4 md:px-8 py-20 relative z-20 grid lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center gap-2 bg-brand-terracotta/30 border border-brand-amber/40 text-brand-yellowBg px-4 py-1.5 rounded-full text-sm font-medium backdrop-blur-sm">
-                    <i class="fa-solid fa-pepper-hot text-brand-amber">
-                    </i> Sabores autênticos do Recôncavo Baiano
-                </div>
-                <h1 class="font-title text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-                    Gastronomia baiana com <span class="text-brand-amber italic font-normal">afeto, conforto</span> e tradição.
-                </h1>
-                <p class="text-lg md:text-xl text-stone-300 max-w-2xl font-light leading-relaxed">
-                    Venha saborear moquecas servidas fervilhando na panela de barro e feijoadas completas no nosso aconchegante deck arborizado no coração de Salvador.
-                </p>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-                <!-- Hero CTA Buttons -->
-                <div class="flex flex-wrap gap-4 pt-4">
-                    <a href="#cardapio" class="bg-brand-amber hover:bg-amber-600 text-brand-woodDark font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-3">
-                        <span>Ver Cardápio Completo</span>
-                        <i class="fa-solid fa-utensils">
-                        </i>
-                    </a>
-                    <a href="#reserva" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-8 py-4 rounded-full backdrop-blur-md transition-all duration-300 flex items-center gap-3">
-                        <i class="fa-brands fa-whatsapp text-lg text-emerald-400">
-                        </i>
-                        <span>Fazer Reserva</span>
-                    </a>
-                </div>
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal-item">
+                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-1.5 rounded-full bg-brand-orange/15 border border-brand-orange/40 text-brand-orange text-xs sm:text-sm font-bold">
+                            <i class="fa-solid fa-star text-amber-400"></i>
+                            <span id="display-hero-badge-rating">5,0 de 5 estrelas • 74 avaliações</span>
+                            <span class="text-gray-500">•</span>
+                            <span id="display-hero-badge-location">Sítio Cercado, Curitiba - PR</span>
+                        </div>
 
-                <!-- Highlights Badge -->
-                <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg">
-                    <div class="flex flex-col">
-                        <span class="font-title text-2xl md:text-3xl font-bold text-brand-amber">4.8★</span>
-                        <span class="text-xs text-stone-300">815+ Avaliações</span>
+                        <h1 class="font-heading text-4xl sm:text-5xl xl:text-6xl font-black uppercase text-white tracking-tight leading-[1.08]">
+                            <span id="display-hero-title">Oficina Mecânica 1422</span>
+                            <span id="display-hero-subtitle" class="block text-brand-orange mt-1">Atendimentos Express</span>
+                        </h1>
+
+                        <p id="display-hero-desc" class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Um elevador exclusivo só para serviços express, com Praticidade, Rapidez e Qualidade de Sempre. Mecânicos qualificados e estrutura completa.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                            <a id="btn-hero-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                               class="gradient-orange text-white font-bold text-base sm:text-lg px-7 py-4 rounded-xl glow-orange hover:brightness-110 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Chamar no WhatsApp</span>
+                            </a>
+                            <a href="#localizacao"
+                               class="bg-brand-card hover:bg-brand-border text-white font-semibold text-base sm:text-lg px-7 py-4 rounded-xl border border-brand-border hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-location-dot text-brand-orange"></i>
+                                <span>Ver Endereço</span>
+                            </a>
+                        </div>
+
+                        <div class="pt-5 border-t border-brand-border/70 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-300">
+                            <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-card/80 border border-brand-border/80 px-3.5 py-2.5 rounded-xl">
+                                <i class="fa-solid fa-star text-amber-400"></i>
+                                <span id="display-hero-stat1">5,0 (74 avaliações)</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-card/80 border border-brand-border/80 px-3.5 py-2.5 rounded-xl">
+                                <i class="fa-regular fa-clock text-brand-orange"></i>
+                                <span id="display-hero-stat2">Fechado · Abre seg. às 08:00</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-card/80 border border-brand-border/80 px-3.5 py-2.5 rounded-xl">
+                                <i class="fa-solid fa-phone text-brand-orange"></i>
+                                <span id="display-hero-stat3">(41) 98866-0131</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex flex-col">
-                        <span class="font-title text-2xl md:text-3xl font-bold text-brand-amber">100%</span>
-                        <span class="text-xs text-stone-300">Ingredientes Locais</span>
+
+                    <!-- Express Service Highlight Card -->
+                    <div class="lg:col-span-5 reveal-item">
+                        <div class="express-pulse bg-brand-card border-2 border-brand-orange/70 rounded-2xl p-6 sm:p-7 shadow-2xl space-y-6">
+                            <div class="flex items-center justify-between gap-2 pb-4 border-b border-brand-border">
+                                <div>
+                                    <span class="inline-block px-3 py-1 rounded-md bg-brand-orange text-white font-black text-xs uppercase tracking-wider">
+                                        Atendimentos Express
+                                    </span>
+                                    <h2 id="display-card-company-name" class="font-heading text-xl font-black uppercase text-white mt-2">
+                                        Oficina Mecânica 1422
+                                    </h2>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-orange/15 text-brand-orange border border-brand-orange/30 shrink-0">
+                                    5,0 ★
+                                </span>
+                            </div>
+
+                            <div class="bg-brand-dark/90 p-4 rounded-xl border-l-4 border-brand-orange">
+                                <p id="display-card-quote" class="text-white font-semibold text-sm sm:text-base leading-relaxed">
+                                    “Um elevador exclusivo só para serviços express”
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+                                <div class="bg-brand-dark p-3 rounded-xl border border-brand-border">
+                                    <p id="display-card-pillar1" class="text-[11px] font-extrabold uppercase text-brand-orange">Praticidade</p>
+                                </div>
+                                <div class="bg-brand-dark p-3 rounded-xl border border-brand-border">
+                                    <p id="display-card-pillar2" class="text-[11px] font-extrabold uppercase text-brand-orange">Rapidez</p>
+                                </div>
+                                <div class="bg-brand-dark p-3 rounded-xl border border-brand-border">
+                                    <p id="display-card-pillar3" class="text-[11px] font-extrabold uppercase text-brand-orange leading-tight">Qualidade de Sempre</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-brand-dark rounded-xl p-4 border border-brand-border text-xs sm:text-sm text-gray-300 space-y-1">
+                                <p id="display-card-address" class="font-semibold text-white">R. Clevelândia, 07 - Sítio Cercado, Curitiba - PR, 85530-000</p>
+                                <p id="display-card-pluscode" class="text-gray-400 font-mono text-xs">Plus Code: FP7J+97 Sítio Cercado, Curitiba - PR</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex flex-col">
-                        <span class="font-title text-2xl md:text-3xl font-bold text-brand-amber">Deck</span>
-                        <span class="text-xs text-stone-300">Ao Ar Livre</span>
-                    </div>
+
                 </div>
             </div>
+        </section>
 
-            <!-- Hero Image Frame / Visual Showcase -->
-            <div class="lg:col-span-5 relative hidden lg:block">
-                <div class="relative mx-auto max-w-md">
-                    <!-- Main Frame -->
-                    <div class="relative z-10 rounded-3xl overflow-hidden border-4 border-brand-amber/30 shadow-2xl bg-brand-woodDark">
-                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" alt="Moqueca Baiana em Panela de Barro" class="w-full h-[450px] object-cover hover:scale-105 transition-transform duration-700">
-                    </div>
-                    <!-- Badge Overlay -->
-                    <div class="absolute -bottom-6 -left-6 z-20 bg-brand-warmWhite text-brand-woodDark p-4 rounded-2xl shadow-xl border border-amber-900/10 flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-full bg-brand-terracotta/20 text-brand-terracotta flex items-center justify-center text-xl">
-                            <i class="fa-solid fa-heart">
-                            </i>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm">Feijoada & Moqueca</p>
-                            <p class="text-xs text-stone-600">Servidas na Panela de Barro</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <!-- Express Services Section -->
+        <section id="express" class="py-20 bg-brand-card border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- SOBRE NÓS / NOSSA HISTÓRIA -->
-    <section id="sobre" class="py-20 bg-brand-warmWhite">
-        <div class="container mx-auto px-4 md:px-8">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <!-- Visual Gallery Grid -->
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="space-y-4">
-                        <div class="rounded-2xl overflow-hidden shadow-lg h-56 bg-amber-100">
-                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600" alt="Mesa de Madeira no Deck" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="rounded-2xl overflow-hidden shadow-lg h-40 bg-amber-100">
-                            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600" alt="Prato Típico" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                        </div>
-                    </div>
-                    <div class="space-y-4 pt-8">
-                        <div class="rounded-2xl overflow-hidden shadow-lg h-40 bg-amber-100">
-                            <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&q=80&w=600" alt="Ambiente Aconchegante" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="rounded-2xl overflow-hidden shadow-lg h-56 bg-amber-100">
-                            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=600" alt="Atendimento e Hospitalidade" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Text Content -->
-                <div class="space-y-6">
-                    <div class="inline-block text-brand-terracotta font-semibold text-sm uppercase tracking-wider">
-                        Tradição & Hospitalidade Baiana
-                    </div>
-                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-brand-woodDark leading-tight">
-                        Um refúgio gastronômico arborizado no coração de Salvador
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-14 reveal-item">
+                    <span class="inline-block px-4 py-1.5 rounded-md bg-brand-orange text-white font-black text-xs uppercase tracking-widest">
+                        Diferenciais da Oficina
+                    </span>
+                    <h2 id="display-express-section-title" class="font-heading text-3xl sm:text-4xl font-black uppercase text-white">
+                        Um elevador exclusivo só para serviços express
                     </h2>
-                    <p class="text-stone-700 leading-relaxed">
-                        No <strong>Recôncavo Culinária</strong>, resgatamos o tempero ancestral da Bahia com ingredientes selecionados, dendê puro, pimentas aromáticas e peixes sempre frescos. Nosso espaço foi pensado para oferecer uma experiência afetiva memorável.
+                    <p id="display-express-section-desc" class="text-gray-300 text-base sm:text-lg">
+                        Agilidade para serviços rápidos com o mesmo padrão de excelência de sempre.
                     </p>
-                    <p class="text-stone-700 leading-relaxed">
-                        Desfrute de nossas mesas em madeira rústica dispostas em uma varanda coberta com pergolado e um pátio ensolarado rodeado de vegetação tropical. Um lugar único que reúne boa gastronomia, conforto e a verdadeira alma soteropolitana.
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Pillar 1 -->
+                    <article class="reveal-item bg-brand-dark rounded-2xl p-7 border border-brand-border hover:border-brand-orange transition-all flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <h3 id="display-feat1-title" class="font-heading text-xl font-black uppercase text-brand-orange tracking-wide">
+                                Praticidade
+                            </h3>
+                            <p id="display-feat1-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Atendimento simplificado para trocas de óleo, pastilhas e revisões preventivas sem esperas desnecessárias.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-brand-border/70 text-xs text-gray-400">
+                            Atendimentos Express • Oficina 1422
+                        </div>
+                    </article>
+
+                    <!-- Pillar 2 -->
+                    <article class="reveal-item bg-brand-dark rounded-2xl p-7 border-2 border-brand-orange/60 glow-orange transition-all flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl gradient-orange flex items-center justify-center text-white text-xl">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 id="display-feat2-title" class="font-heading text-xl font-black uppercase text-brand-orange tracking-wide">
+                                Rapidez
+                            </h3>
+                            <p id="display-feat2-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Elevador de alta prioridade dedicado exclusivamente aos atendimentos de diagnóstico e reparos rápidos.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-brand-border/70 text-xs text-gray-400">
+                            Elevador exclusivo de alta fluidez
+                        </div>
+                    </article>
+
+                    <!-- Pillar 3 -->
+                    <article class="reveal-item bg-brand-dark rounded-2xl p-7 border border-brand-border hover:border-brand-orange transition-all flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <h3 id="display-feat3-title" class="font-heading text-xl font-black uppercase text-brand-orange tracking-wide">
+                                Qualidade de Sempre
+                            </h3>
+                            <p id="display-feat3-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Compromisso total com a segurança do seu veículo, garantido por profissionais atenciosos e qualificados.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-brand-border/70 text-xs text-gray-400">
+                            Pontuação 5,0 ★ no Google Maps
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Catalog Section -->
+        <section id="servicos" class="py-20 bg-brand-dark border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3 reveal-item">
+                    <span class="text-brand-orange text-xs font-extrabold uppercase tracking-widest">
+                        Soluções Mecânicas
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black text-white">
+                        Catálogo de Serviços da Oficina 1422
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Manutenção preventiva e corretiva com diagnóstico preciso para o seu carro.
                     </p>
-
-                    <!-- Feature Pillars -->
-                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
-                        <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-900/5">
-                            <div class="w-10 h-10 rounded-full bg-brand-terracotta/10 text-brand-terracotta flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-bowl-food">
-                                </i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-woodDark text-sm">Panela de Barro</h4>
-                                <p class="text-xs text-stone-600">Pratos servidos quentes, preservando aroma e sabor original.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-900/5">
-                            <div class="w-10 h-10 rounded-full bg-brand-leafGreen/10 text-brand-leafGreen flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-tree">
-                                </i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-woodDark text-sm">Deck Aberto & Arborizado</h4>
-                                <p class="text-xs text-stone-600">Ambiente ventilado, fresco e perfeito para momentos em família.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Customer Rating Snippet -->
-                    <div class="bg-brand-yellowBg/60 p-4 rounded-2xl border border-amber-900/10 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="text-amber-500 text-xl flex">
-                                <i class="fa-solid fa-star">
-                                </i>
-                                <i class="fa-solid fa-star">
-                                </i>
-                                <i class="fa-solid fa-star">
-                                </i>
-                                <i class="fa-solid fa-star">
-                                </i>
-                                <i class="fa-solid fa-star">
-                                </i>
-                            </div>
-                            <div>
-                                <span class="font-bold text-brand-woodDark block text-sm">4.8 / 5.0 no Google Maps</span>
-                                <span class="text-xs text-stone-600">Baseado em 815 avaliações reais de clientes</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CARDÁPIO INTERATIVO -->
-    <section id="cardapio" class="py-20 bg-brand-yellowBg/30">
-        <div class="container mx-auto px-4 md:px-8">
-            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
-                <span class="text-brand-terracotta font-semibold text-sm uppercase tracking-wider">Nosso Menu</span>
-                <h2 class="font-title text-3xl sm:text-4xl font-bold text-brand-woodDark">Especialidades do Recôncavo</h2>
-                <p class="text-stone-600">Todos os pratos acompanham o carinho da culinária baiana e ingredientes rigorosamente selecionados.</p>
-                
-                <!-- Menu Tabs -->
-                <div class="flex flex-wrap justify-center gap-2 pt-6" id="menu-tabs">
-                    <button onclick="filterMenu('moquecas')" class="tab-btn active bg-brand-terracotta text-white font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 shadow-md">
-                        <i class="fa-solid fa-fire-burner mr-1">
-                        </i> Moquecas
-                    </button>
-                    <button onclick="filterMenu('tradicionais')" class="tab-btn bg-white hover:bg-brand-amber hover:text-white text-brand-woodDark font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 border border-amber-900/10">
-                        <i class="fa-solid fa-utensils mr-1">
-                        </i> Pratos Tradicionais
-                    </button>
-                    <button onclick="filterMenu('acompanhamentos')" class="tab-btn bg-white hover:bg-brand-amber hover:text-white text-brand-woodDark font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 border border-amber-900/10">
-                        <i class="fa-solid fa-mortar-pestle mr-1">
-                        </i> Acompanhamentos
-                    </button>
-                    <button onclick="filterMenu('bebidas')" class="tab-btn bg-white hover:bg-brand-amber hover:text-white text-brand-woodDark font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 border border-amber-900/10">
-                        <i class="fa-solid fa-glass-water mr-1">
-                        </i> Sobremesas & Drinks
-                    </button>
-                </div>
-            </div>
-
-            <!-- Menu Grid Container -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-container">
-                
-                <!-- MOQUECAS -->
-                <div class="menu-item moquecas bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600" alt="Moqueca Mista de Camarão e Peixe" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-4 right-4 bg-brand-terracotta text-white font-bold text-xs px-3 py-1 rounded-full shadow">Servindo 2 Pessoas</span>
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Moqueca Mista Especial</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 145,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Peixe fresco do dia e camarões selecionados, cozidos no leite de coco artesanal, dendê da terra, pimentões e coentro fresco.
-                        </p>
-                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
-                            <span>Acompanha vatapá, farofa e pirão.</span>
-                            <button onclick="fazerPedidoPrato('Moqueca Mista Especial')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
-                                Pedir <i class="fa-brands fa-whatsapp">
-                                </i>
-                            </button>
-                        </div>
-                    </div>
                 </div>
 
-                <div class="menu-item moquecas bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=600" alt="Moqueca de Camarão" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-4 right-4 bg-brand-terracotta text-white font-bold text-xs px-3 py-1 rounded-full shadow">Mais Pedido</span>
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Moqueca de Camarão</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 138,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Camarões GG suculentos preparados na tradicional panela de barro com tempero baiano autêntico.
-                        </p>
-                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
-                            <span>Acompanha arroz branco, vatapá e pirão.</span>
-                            <button onclick="fazerPedidoPrato('Moqueca de Camarão')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
-                                Pedir <i class="fa-brands fa-whatsapp">
-                                </i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="menu-item moquecas bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=600" alt="Moqueca de Peixe em Postas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Moqueca de Posta de Peixe</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 120,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Postas nobres de peixe da costa baiana grelhadas e finalizadas com molho rico de tomates e dendê.
-                        </p>
-                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
-                            <span>Servindo 2 pessoas generosamente.</span>
-                            <button onclick="fazerPedidoPrato('Moqueca de Posta de Peixe')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
-                                Pedir <i class="fa-brands fa-whatsapp">
-                                </i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TRADICIONAIS -->
-                <div class="menu-item adicionais tradicionais hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=600" alt="Feijoada Baiana Completa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-4 right-4 bg-brand-woodDark text-white font-bold text-xs px-3 py-1 rounded-full shadow">Servida em Panela de Barro</span>
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Feijoada Baiana Completa</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 98,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Feijão preto encorpado com pertences selecionados, acompanhada de arroz soltinho, couve refogada no alho, farofa de manteiga e torresmo crocante.
-                        </p>
-                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
-                            <span>Acompanha laranja e molho de pimenta caseiro.</span>
-                            <button onclick="fazerPedidoPrato('Feijoada Baiana Completa')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
-                                Pedir <i class="fa-brands fa-whatsapp">
-                                </i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="menu-item adicionais tradicionais hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&q=80&w=600" alt="Bobó de Camarão" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Bobó de Camarão Autêntico</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 130,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Creme aveludado de mandioca com leite de coco, azeite de dendê e camarões frescos salteados no alho.
-                        </p>
-                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
-                            <span>Acompanha arroz de coco e farofa de dendê.</span>
-                            <button onclick="fazerPedidoPrato('Bobó de Camarão Autêntico')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
-                                Pedir <i class="fa-brands fa-whatsapp">
-                                </i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="menu-item adicionais tradicionais hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600" alt="Ensopado Baiano" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Ensopado de Peixe com Camarão</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 115,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Versão suave da moqueca sem adição de azeite de dendê, cozida em caldo de legumes aromático e leite de coco leve.
-                        </p>
-                        <div class="text-xs text-stone-500 pt-2 border-t border-stone-100 flex items-center justify-between">
-                            <span>Opção leve e saborosa. Servindo 2 pessoas.</span>
-                            <button onclick="fazerPedidoPrato('Ensopado de Peixe com Camarão')" class="text-brand-terracotta hover:underline font-bold flex items-center gap-1">
-                                Pedir <i class="fa-brands fa-whatsapp">
-                                </i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ACOMPANHAMENTOS -->
-                <div class="menu-item adicionais acompanhamentos hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&q=80&w=600" alt="Vatapá e Caruru" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Porção de Vatapá da Casa</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 28,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Vatapá cremoso de pão com castanhas, amendoim, camarão seco e aquele toque sutil de dendê.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="menu-item adicionais acompanhamentos hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=600" alt="Caruru Tradicional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Porção de Caruru Tradicional</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 28,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Quiabo cortado bem fininho cozido com castanhas, camarão seco artesanal e temperos verdes.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="menu-item adicionais acompanhamentos hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&q=80&w=600" alt="Farofa de Dendê e Pirão" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Farofa de Dendê & Pirão</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 22,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Farinha de mandioca torradinha no azeite de dendê acompanhada de pirão aveludado do próprio caldo de peixe.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- BEBIDAS E SOBREMESAS -->
-                <div class="menu-item adicionais bebidas hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=600" alt="Caipirinha de Frutas Tropicais" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Caipirinha do Recôncavo</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 26,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Cachaça artesanal baiana com opções de limão, maracujá, cacau ou fruta da estação.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="menu-item adicionais bebidas hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&q=80&w=600" alt="Cocada Baiana Cremosa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Cocada Mole com Sorvete</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 24,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Cocada artesanal morninha de coco fresco acompanhada de sorvete de tapioca ou creme.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="menu-item adicionais bebidas hidden bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-900/5 hover:shadow-xl transition-all duration-300 group">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=600" alt="Suco Natural de Frutas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="flex justify-between items-start">
-                            <h3 class="font-title text-xl font-bold text-brand-woodDark">Sucos Naturais da Terra</h3>
-                            <span class="font-bold text-brand-terracotta text-lg">R$ 14,00</span>
-                        </div>
-                        <p class="text-stone-600 text-sm leading-relaxed">
-                            Cajá, umbu, graviola, cupuaçu ou maracujá preparados na hora.
-                        </p>
-                    </div>
+                <div id="services-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Populated dynamically -->
                 </div>
 
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- AMBIENTE & GALERIA -->
-    <section id="ambiente" class="py-20 bg-brand-warmWhite">
-        <div class="container mx-auto px-4 md:px-8">
-            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
-                <span class="text-brand-terracotta font-semibold text-sm uppercase tracking-wider">Nosso Espaço</span>
-                <h2 class="font-title text-3xl sm:text-4xl font-bold text-brand-woodDark">Deck ao Ar Livre & Pergolado</h2>
-                <p class="text-stone-600">Um ambiente acolhedor com pergolados em madeira, iluminação aconchegante e contato direto com a natureza.</p>
-            </div>
+        <!-- Customer Reviews Section -->
+        <section id="avaliacoes" class="py-20 bg-brand-card border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <!-- Gallery Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card 1: Outdoor Terrace -->
-                <div class="group relative rounded-3xl overflow-hidden shadow-lg bg-stone-200 h-80">
-                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800" alt="Varanda Aconchegante com Pergolado" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-woodDark/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                        <h4 class="font-title text-xl font-bold">Varanda de Madeira</h4>
-                        <p class="text-xs text-stone-200">Pergolado com cobertura transparente e luminárias artesanais</p>
-                    </div>
+                <div class="text-center max-w-3xl mx-auto mb-12 space-y-3 reveal-item">
+                    <span class="text-brand-orange text-xs font-extrabold uppercase tracking-widest">
+                        Prova Social Google Maps
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black text-white">
+                        5,0 de 5 estrelas • 74 avaliações
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Depoimentos reais de clientes da Oficina Mecânica 1422.
+                    </p>
                 </div>
 
-                <!-- Card 2: Louça de Barro -->
-                <div class="group relative rounded-3xl overflow-hidden shadow-lg bg-stone-200 h-80">
-                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" alt="Louças de Barro e Gastronomia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-woodDark/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                        <h4 class="font-title text-xl font-bold">Tradição das Panelas de Barro</h4>
-                        <p class="text-xs text-stone-200">Pratos servidos mantendo o calor e sabor autênticos</p>
-                    </div>
-                </div>
-
-                <!-- Card 3: Pátio Aberto -->
-                <div class="group relative rounded-3xl overflow-hidden shadow-lg bg-stone-200 h-80">
-                    <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&q=80&w=800" alt="Pátio Arborizado" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-woodDark/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                        <h4 class="font-title text-xl font-bold">Pátio Ensolarado</h4>
-                        <p class="text-xs text-stone-200">Mesas de ferro e madeira sob sombra de árvores tropicais</p>
-                    </div>
+                <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Populated dynamically -->
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- RESERVAS & LOCALIZAÇÃO -->
-    <section id="reserva" class="py-20 bg-brand-woodDark text-white relative">
-        <div class="container mx-auto px-4 md:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Form / WhatsApp Direct Booking -->
-                <div class="lg:col-span-6 bg-brand-warmWhite text-brand-woodDark p-8 md:p-10 rounded-3xl shadow-2xl border border-amber-900/10">
-                    <div class="space-y-3 mb-6">
-                        <span class="text-brand-terracotta font-bold text-xs uppercase tracking-wider">Garanta sua Mesa</span>
-                        <h3 class="font-title text-2xl md:text-3xl font-bold">Faça sua Reserva no WhatsApp</h3>
-                        <p class="text-stone-600 text-sm">Preencha os dados abaixo e envie diretamente para o nosso atendimento no WhatsApp.</p>
-                    </div>
+        <!-- Location & Contact Section -->
+        <section id="localizacao" class="py-20 bg-brand-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                    <form id="whatsappForm" onsubmit="handleReservation(event)" class="space-y-4">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+                    <div class="lg:col-span-6 space-y-6 reveal-item">
                         <div>
-                            <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Seu Nome Completo</label>
-                            <input type="text" id="resNome" required placeholder="Ex: Chirley com C" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm">
+                            <span class="text-brand-orange text-xs font-extrabold uppercase tracking-widest">
+                                Localização e Atendimento
+                            </span>
+                            <h2 id="display-contact-title" class="font-heading text-3xl sm:text-4xl font-black text-white mt-1">
+                                Oficina Mecânica 1422
+                            </h2>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Data</label>
-                                <input type="date" id="resData" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm">
+                        <div class="space-y-4">
+                            <div class="bg-brand-card border border-brand-border rounded-2xl p-5 flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h3 class="text-xs uppercase tracking-wider font-bold text-gray-400">Endereço</h3>
+                                    <p id="display-contact-address" class="text-white font-semibold text-sm sm:text-base">
+                                        R. Clevelândia, 07 - Sítio Cercado, Curitiba - PR, 85530-000
+                                    </p>
+                                    <p id="display-contact-pluscode" class="text-xs sm:text-sm text-brand-orange font-mono font-semibold">
+                                        Plus Code: FP7J+97 Sítio Cercado, Curitiba - PR
+                                    </p>
+                                </div>
                             </div>
+
+                            <div class="bg-brand-card border border-brand-border rounded-2xl p-5 flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs uppercase tracking-wider font-bold text-gray-400">Horário de Funcionamento</h3>
+                                    <p id="display-contact-hours" class="text-white font-semibold text-sm sm:text-base mt-0.5">
+                                        Fechado · Abre seg. às 08:00
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-brand-card border border-brand-border rounded-2xl p-5 flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs uppercase tracking-wider font-bold text-gray-400">Telefone / WhatsApp</h3>
+                                    <a id="display-contact-phone-link" href="tel:5541988660131" class="block text-white hover:text-brand-orange font-bold text-base mt-0.5 transition-colors">
+                                        (41) 98866-0131
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <a id="link-google-maps" href="https://www.google.com/maps/search/?api=1&query=FP7J%2B97%20S%C3%ADtio%20Cercado%2C%20Curitiba%20-%20PR"
+                               target="_blank" rel="noopener noreferrer"
+                               class="gradient-orange text-white font-bold py-3.5 px-4 rounded-xl glow-orange hover:brightness-110 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                                <i class="fa-solid fa-route"></i>
+                                <span>Abrir no Maps</span>
+                            </a>
+
+                            <button id="btn-copy-address" type="button"
+                                    class="bg-brand-card hover:bg-brand-border text-white font-semibold py-3.5 px-4 rounded-xl border border-brand-border hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                                <i class="fa-regular fa-copy text-brand-orange"></i>
+                                <span>Copiar Endereço</span>
+                            </button>
+
+                            <button id="btn-copy-phone" type="button"
+                                    class="bg-brand-card hover:bg-brand-border text-white font-semibold py-3.5 px-4 rounded-xl border border-brand-border hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                                <i class="fa-solid fa-phone text-brand-orange"></i>
+                                <span>Copiar Telefone</span>
+                            </button>
+                        </div>
+
+                        <p id="toast-feedback" class="hidden text-xs sm:text-sm text-emerald-400 font-semibold"></p>
+                    </div>
+
+                    <!-- WhatsApp Direct Message Form -->
+                    <div class="lg:col-span-6 bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 reveal-item">
+                        <div>
+                            <span class="text-brand-orange text-xs font-extrabold uppercase tracking-widest">
+                                Atendimento Direto
+                            </span>
+                            <h3 class="font-heading text-2xl font-black text-white mt-1">
+                                Enviar mensagem no WhatsApp
+                            </h3>
+                        </div>
+
+                        <form id="contact-form" class="space-y-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Horário</label>
-                                <select id="resHora" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm bg-white">
-                                    <option value="12:30">12:30</option>
-                                    <option value="13:30">13:30</option>
-                                    <option value="14:30">14:30</option>
-                                    <option value="18:30">18:30</option>
-                                    <option value="19:30">19:30</option>
-                                    <option value="20:30">20:30</option>
+                                <label for="form-name" class="block text-sm font-semibold text-gray-200 mb-1.5">Seu Nome</label>
+                                <input id="form-name" type="text" placeholder="Digite seu nome"
+                                       class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white placeholder-gray-500 text-sm transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="form-service" class="block text-sm font-semibold text-gray-200 mb-1.5">Assunto ou Serviço</label>
+                                <select id="form-service"
+                                        class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white text-sm transition-colors">
+                                    <option value="Atendimento Express">Atendimento Express (Elevador Exclusivo)</option>
+                                    <option value="Troca de Óleo e Filtros">Troca de Óleo e Filtros</option>
+                                    <option value="Freios e Suspensão">Freios e Suspensão</option>
+                                    <option value="Revisão Preventiva / Outros">Revisão Preventiva / Outros</option>
                                 </select>
                             </div>
-                        </div>
 
-                        <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Nº de Pessoas</label>
-                                <select id="resPessoas" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm bg-white">
-                                    <option value="2 Pessoas">2 Pessoas</option>
-                                    <option value="4 Pessoas">4 Pessoas</option>
-                                    <option value="6 Pessoas">6 Pessoas</option>
-                                    <option value="Grupo / Família (8+)">Grupo (8+)</option>
-                                </select>
+                                <label for="form-message" class="block text-sm font-semibold text-gray-200 mb-1.5">Mensagem / Detalhes do Veículo</label>
+                                <textarea id="form-message" rows="3" placeholder="Modelo do carro, ano ou sintoma do problema..."
+                                          class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white placeholder-gray-500 text-sm transition-colors"></textarea>
                             </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Preferência</label>
-                                <select id="resEspaco" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm bg-white">
-                                    <option value="Deck ao Ar Livre">Deck ao Ar Livre</option>
-                                    <option value="Varanda Coberta">Varanda Coberta</option>
-                                    <option value="Indiferente">Tanto faz</option>
-                                </select>
-                            </div>
-                        </div>
 
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Observações (Opcional)</label>
-                            <input type="text" id="resObs" placeholder="Ex: Aniversário, mesa perto das plantas..." class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:border-brand-terracotta text-sm">
-                        </div>
-
-                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm mt-4">
-                            <i class="fa-brands fa-whatsapp text-xl">
-                            </i> Enviar Reserva por WhatsApp
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Contact & Map Info -->
-                <div id="contato" class="lg:col-span-6 space-y-8">
-                    <div>
-                        <span class="text-brand-amber font-semibold text-sm uppercase tracking-wider">Onde Encontrar</span>
-                        <h2 class="font-title text-3xl sm:text-4xl font-bold mt-2">Venha nos visitar em Salvador</h2>
-                        <p class="text-stone-300 mt-2 text-sm leading-relaxed">
-                            Estamos localizados no coração da cidade, em um ambiente calmo, seguro e pronto para te acolher com a melhor culinária baiana.
-                        </p>
+                            <a id="btn-submit-whatsapp-form" href="#" target="_blank" rel="noopener noreferrer"
+                               class="w-full gradient-orange text-white font-bold py-4 px-6 rounded-xl glow-orange hover:brightness-110 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Iniciar Conversa no WhatsApp</span>
+                            </a>
+                        </form>
                     </div>
 
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-brand-terracotta/20 text-brand-amber flex items-center justify-center shrink-0 text-xl border border-brand-amber/20">
-                                <i class="fa-solid fa-location-dot">
-                                </i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-lg">Endereço</h4>
-                                <p class="text-stone-300 text-sm">Rua das Flores, Centro Histórico (Próximo ao Pelourinho)</p>
-                                <p class="text-stone-400 text-xs mt-0.5">Salvador - BA, 40020-000</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-brand-terracotta/20 text-brand-amber flex items-center justify-center shrink-0 text-xl border border-brand-amber/20">
-                                <i class="fa-solid fa-clock">
-                                </i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-lg">Horário de Funcionamento</h4>
-                                <p class="text-stone-300 text-sm">Terça a Domingo: 12:00 às 22:00</p>
-                                <p class="text-emerald-400 text-xs font-semibold mt-0.5"><i class="fa-solid fa-circle text-[8px] mr-1">
-                                </i> Aberto para Almoço e Jantar</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-brand-terracotta/20 text-brand-amber flex items-center justify-center shrink-0 text-xl border border-brand-amber/20">
-                                <i class="fa-solid fa-phone">
-                                </i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-lg">Telefone & Contato</h4>
-                                <p class="text-stone-300 text-sm">(71) 99876-5432 / (71) 3321-0000</p>
-                                <p class="text-stone-400 text-xs mt-0.5">Atendimento rápido por WhatsApp</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Simulated Interactive Map Card -->
-                    <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 p-4 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-brand-amber text-brand-woodDark flex items-center justify-center font-bold">
-                                <i class="fa-solid fa-map-location-dot">
-                                </i>
-                            </div>
-                            <div>
-                                <span class="text-sm font-bold block">Abrir no Google Maps</span>
-                                <span class="text-xs text-stone-400">Rotas e navegação GPS</span>
-                            </div>
-                        </div>
-                        <a href="https://maps.google.com" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-white/20 transition-all">
-                            Ver Rota
-                        </a>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- AVALIAÇÕES DE CLIENTES -->
-    <section class="py-20 bg-brand-yellowBg/20">
-        <div class="container mx-auto px-4 md:px-8">
-            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
-                <span class="text-brand-terracotta font-semibold text-sm uppercase tracking-wider">Opinião dos Clientes</span>
-                <h2 class="font-title text-3xl sm:text-4xl font-bold text-brand-woodDark">O que dizem sobre nós</h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Testimonial 1 -->
-                <div class="bg-white p-6 rounded-3xl shadow-sm border border-amber-900/5 space-y-4">
-                    <div class="flex items-center gap-1 text-amber-500 text-sm">
-                        <i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i>
-                    </div>
-                    <p class="text-stone-700 text-sm italic">
-                        "A melhor moqueca mista que já comi em Salvador! O ambiente ao ar livre com o pergolado de madeira é perfeito para almoçar sem pressa. Atendimento nota 10!"
-                    </p>
-                    <div class="flex items-center gap-3 pt-2 border-t border-stone-100">
-                        <div class="w-9 h-9 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-bold text-sm">
-                            C
-                        </div>
-                        <div>
-                            <p class="font-bold text-xs text-brand-woodDark">Chirley com C</p>
-                            <p class="text-[10px] text-stone-500">Avaliação do Google</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Testimonial 2 -->
-                <div class="bg-white p-6 rounded-3xl shadow-sm border border-amber-900/5 space-y-4">
-                    <div class="flex items-center gap-1 text-amber-500 text-sm">
-                        <i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i>
-                    </div>
-                    <p class="text-stone-700 text-sm italic">
-                        "A feijoada servida na panela de barro é fantástica. Ambiente super acolhedor, ventilado e arborizado. Dá vontade de ficar o dia todo conversando."
-                    </p>
-                    <div class="flex items-center gap-3 pt-2 border-t border-stone-100">
-                        <div class="w-9 h-9 rounded-full bg-brand-amber text-brand-woodDark flex items-center justify-center font-bold text-sm">
-                            R
-                        </div>
-                        <div>
-                            <p class="font-bold text-xs text-brand-woodDark">Rafael Medeiros</p>
-                            <p class="text-[10px] text-stone-500">Avaliação do Google</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Testimonial 3 -->
-                <div class="bg-white p-6 rounded-3xl shadow-sm border border-amber-900/5 space-y-4">
-                    <div class="flex items-center gap-1 text-amber-500 text-sm">
-                        <i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i><i class="fa-solid fa-star">
-                        </i>
-                    </div>
-                    <p class="text-stone-700 text-sm italic">
-                        "Lugar encantador! Comida baiana com tempero equilibrado, farofa de dendê crocante e batidas artesanais deliciosas. Super recomendo a visita!"
-                    </p>
-                    <div class="flex items-center gap-3 pt-2 border-t border-stone-100">
-                        <div class="w-9 h-9 rounded-full bg-brand-leafGreen text-white flex items-center justify-center font-bold text-sm">
-                            A
-                        </div>
-                        <div>
-                            <p class="font-bold text-xs text-brand-woodDark">Ana Paula Souza</p>
-                            <p class="text-[10px] text-stone-500">Avaliação do Google</p>
-                        </div>
-                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- FOOTER -->
-    <footer class="bg-brand-woodDark text-white border-t border-white/10 pt-16 pb-8">
-        <div class="container mx-auto px-4 md:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-                
-                <!-- Brand Info -->
-                <div class="space-y-4 md:col-span-1">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-brand-terracotta text-white flex items-center justify-center font-title text-xl font-bold">
-                            R
-                        </div>
-                        <span class="font-title text-2xl font-bold">Recôncavo</span>
-                    </div>
-                    <p class="text-stone-400 text-xs leading-relaxed">
-                        A autêntica gastronomia baiana reunida em um espaço rústico, verde e acolhedor em Salvador.
-                    </p>
-                    <!-- Social Icons -->
-                    <div class="flex gap-3 text-stone-300">
-                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-terracotta transition-colors" aria-label="Instagram">
-                            <i class="fa-brands fa-instagram">
-                            </i>
-                        </a>
-                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-terracotta transition-colors" aria-label="Facebook">
-                            <i class="fa-brands fa-facebook-f">
-                            </i>
-                        </a>
-                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-terracotta transition-colors" aria-label="TripAdvisor">
-                            <i class="fa-solid fa-umbrella-beach">
-                            </i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Navigation Links -->
-                <div class="space-y-3">
-                    <h4 class="font-bold text-sm text-brand-amber uppercase tracking-wider">Navegação</h4>
-                    <ul class="space-y-2 text-xs text-stone-300">
-                        <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
-                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós</a></li>
-                        <li><a href="#cardapio" class="hover:text-white transition-colors">Nosso Cardápio</a></li>
-                        <li><a href="#ambiente" class="hover:text-white transition-colors">Fotos do Ambiente</a></li>
-                        <li><a href="#reserva" class="hover:text-white transition-colors">Reservar Mesa</a></li>
-                    </ul>
-                </div>
-
-                <!-- Specialities -->
-                <div class="space-y-3">
-                    <h4 class="font-bold text-sm text-brand-amber uppercase tracking-wider">Especialidades</h4>
-                    <ul class="space-y-2 text-xs text-stone-300">
-                        <li>Moquecas de Peixe e Camarão</li>
-                        <li>Feijoada Baiana em Panela de Barro</li>
-                        <li>Bobó de Camarão Cremoso</li>
-                        <li>Vatapá e Caruru da Casa</li>
-                        <li>Cocada Mole com Sorvete</li>
-                    </ul>
-                </div>
-
-                <!-- Address -->
-                <div class="space-y-3">
-                    <h4 class="font-bold text-sm text-brand-amber uppercase tracking-wider">Endereço</h4>
-                    <p class="text-xs text-stone-300 leading-relaxed">
-                        Rua das Flores, Centro Histórico<br>
-                        Salvador - Bahia<br>
-                        CEP: 40020-000
-                    </p>
-                    <p class="text-xs text-brand-amber font-semibold pt-2">
-                        Reservas: (71) 99876-5432
-                    </p>
-                </div>
-
+    <!-- Footer -->
+    <footer class="bg-brand-card border-t border-brand-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-400">
+            <div>
+                <p id="display-footer-name" class="text-white font-bold">Oficina Mecânica 1422</p>
+                <p id="display-footer-address">R. Clevelândia, 07 - Sítio Cercado, Curitiba - PR, 85530-000</p>
             </div>
-
-            <!-- Bottom Disclaimer -->
-            <div class="pt-8 text-center text-xs text-stone-400 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <p>&copy; 2026 Recôncavo Culinária - Salvador, BA. Todos os direitos reservados.</p>
-                <p class="text-stone-500">Desenvolvido para oferecer conforto e boa gastronomia.</p>
+            <div class="text-center sm:text-right space-y-1">
+                <p>(41) 98866-0131 • 5,0 ★ (74 avaliações)</p>
+                <button id="btn-footer-admin" type="button" class="text-xs text-brand-orange hover:underline font-semibold">
+                    <i class="fa-solid fa-lock text-xs mr-1"></i> Acessar painel administrativo
+                </button>
             </div>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // Mobile Menu Toggle logic
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+    <!-- Floating WhatsApp Button -->
+    <a id="btn-floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+       aria-label="Falar no WhatsApp"
+       class="express-pulse fixed bottom-5 right-5 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xl hover:scale-105 transition-transform">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+    </a>
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+    <!-- ==================== MODALS ==================== -->
 
-        // Close Mobile Menu on link click
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+    <!-- Locked Login Modal (No pre-filled or displayed credentials) -->
+    <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm modal-backdrop">
+        <div class="bg-brand-card border border-brand-border w-full max-w-md rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 modal-content relative">
+            <button id="btn-close-login" type="button" aria-label="Fechar" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/40 text-brand-orange mx-auto flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="font-heading text-2xl font-black text-white">Acesso Administrativo</h3>
+                <p class="text-xs text-gray-400">Autenticação restrita ao administrador da Oficina Mecânica 1422</p>
+            </div>
+
+            <form id="login-form" class="space-y-4" autocomplete="off">
+                <div>
+                    <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">E-mail</label>
+                    <input id="login-email" type="email" value="" autocomplete="off" required
+                           class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white text-sm">
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Senha</label>
+                    <input id="login-password" type="password" value="" autocomplete="new-password" required
+                           class="w-full rounded-xl bg-brand-dark border border-brand-border focus:border-brand-orange focus:outline-none px-4 py-3 text-white text-sm">
+                </div>
+
+                <p id="login-error" class="hidden text-xs text-rose-400 font-semibold text-center"></p>
+
+                <button id="btn-login-submit" type="submit" class="w-full gradient-orange text-white font-bold py-3.5 rounded-xl glow-orange hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Entrar</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Editor Modal -->
+    <div id="modal-admin-editor" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md modal-backdrop overflow-y-auto">
+        <div class="bg-brand-card border border-brand-border w-full max-w-3xl rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 modal-content my-8 max-h-[90vh] overflow-y-auto">
+
+            <div class="flex items-center justify-between pb-4 border-b border-brand-border">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-xl font-black text-white">Editar Conteúdo do Site</h3>
+                        <p class="text-xs text-gray-400">As alterações são sincronizadas em tempo real no Firestore</p>
+                    </div>
+                </div>
+                <button id="btn-close-editor" type="button" aria-label="Fechar editor" class="text-gray-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Editor Tabs -->
+            <div class="flex border-b border-brand-border gap-2 overflow-x-auto pb-2 text-xs sm:text-sm">
+                <button type="button" class="tab-btn px-4 py-2 rounded-lg bg-brand-orange text-white font-bold shrink-0" data-tab="tab-geral">Geral &amp; Hero</button>
+                <button type="button" class="tab-btn px-4 py-2 rounded-lg bg-brand-dark text-gray-400 hover:text-white font-bold shrink-0" data-tab="tab-express">Atendimento Express</button>
+                <button type="button" class="tab-btn px-4 py-2 rounded-lg bg-brand-dark text-gray-400 hover:text-white font-bold shrink-0" data-tab="tab-servicos">Serviços</button>
+                <button type="button" class="tab-btn px-4 py-2 rounded-lg bg-brand-dark text-gray-400 hover:text-white font-bold shrink-0" data-tab="tab-contato">Endereço &amp; Contato</button>
+            </div>
+
+            <!-- Tab 1: General & Hero -->
+            <div id="tab-geral" class="tab-content space-y-4">
+                <div>
+                    <label for="edit-company-name" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Nome da Oficina</label>
+                    <input id="edit-company-name" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm">
+                </div>
+                <div>
+                    <label for="edit-hero-title" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Título Hero</label>
+                    <input id="edit-hero-title" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm">
+                </div>
+                <div>
+                    <label for="edit-hero-subtitle" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Subtítulo Hero</label>
+                    <input id="edit-hero-subtitle" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm">
+                </div>
+                <div>
+                    <label for="edit-hero-desc" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Descrição Hero</label>
+                    <textarea id="edit-hero-desc" rows="3" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm"></textarea>
+                </div>
+            </div>
+
+            <!-- Tab 2: Express Service -->
+            <div id="tab-express" class="tab-content hidden space-y-4">
+                <div>
+                    <label for="edit-express-title" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Frase Principal Express</label>
+                    <input id="edit-express-title" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="edit-pillar1" class="block text-xs font-bold uppercase tracking-wider text-brand-orange mb-1">Pilar 1</label>
+                        <input id="edit-pillar1" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-3 py-2 text-white text-xs">
+                    </div>
+                    <div>
+                        <label for="edit-pillar2" class="block text-xs font-bold uppercase tracking-wider text-brand-orange mb-1">Pilar 2</label>
+                        <input id="edit-pillar2" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-3 py-2 text-white text-xs">
+                    </div>
+                    <div>
+                        <label for="edit-pillar3" class="block text-xs font-bold uppercase tracking-wider text-brand-orange mb-1">Pilar 3</label>
+                        <input id="edit-pillar3" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-3 py-2 text-white text-xs">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Services -->
+            <div id="tab-servicos" class="tab-content hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Gerenciar Serviços</span>
+                    <button id="btn-add-service" type="button" class="text-xs bg-brand-orange text-white font-bold px-3 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-plus mr-1"></i> Adicionar Serviço
+                    </button>
+                </div>
+                <div id="admin-services-list" class="space-y-3">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Tab 4: Contact & Location -->
+            <div id="tab-contato" class="tab-content hidden space-y-4">
+                <div>
+                    <label for="edit-phone" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Telefone / WhatsApp</label>
+                    <input id="edit-phone" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm">
+                </div>
+                <div>
+                    <label for="edit-address" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Endereço Completo</label>
+                    <input id="edit-address" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm">
+                </div>
+                <div>
+                    <label for="edit-pluscode" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Plus Code / Bairro</label>
+                    <input id="edit-pluscode" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm">
+                </div>
+                <div>
+                    <label for="edit-hours" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Horário de Funcionamento</label>
+                    <input id="edit-hours" type="text" class="w-full rounded-xl bg-brand-dark border border-brand-border px-4 py-2.5 text-white text-sm">
+                </div>
+            </div>
+
+            <!-- Editor Footer Actions -->
+            <div class="pt-4 border-t border-brand-border flex items-center justify-between gap-3">
+                <button id="btn-reset-defaults" type="button" class="text-xs text-rose-400 hover:underline">
+                    Restaurar Padrões
+                </button>
+                <button id="btn-save-admin-changes" type="button" class="gradient-orange text-white font-bold py-3 px-6 rounded-xl glow-orange hover:brightness-110 transition-all flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Salvar e Aplicar Alterações</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (Replaces native confirm()) -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm modal-backdrop">
+        <div class="bg-brand-card border border-brand-border w-full max-w-sm rounded-2xl p-6 shadow-2xl space-y-4 modal-content">
+            <h4 class="font-heading text-lg font-black text-white">Confirmar Ação</h4>
+            <p id="confirm-message" class="text-sm text-gray-300">Deseja restaurar as informações originais da Oficina 1422?</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button id="btn-cancel-confirm" type="button" class="px-4 py-2 rounded-xl bg-brand-dark border border-brand-border text-xs font-bold text-gray-300 hover:text-white">
+                    Cancelar
+                </button>
+                <button id="btn-accept-confirm" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Default content for Oficina Mecânica 1422
+        const defaultAppData = {
+            companyName: "Oficina Mecânica 1422",
+            heroTitle: "Oficina Mecânica 1422",
+            heroSubtitle: "Atendimentos Express",
+            heroDesc: "Um elevador exclusivo só para serviços express, com Praticidade, Rapidez e Qualidade de Sempre.",
+            heroStat1: "5,0 (74 avaliações)",
+            heroStat2: "Fechado · Abre seg. às 08:00",
+            heroStat3: "(41) 98866-0131",
+            expressQuote: "“Um elevador exclusivo só para serviços express”",
+            expressTitle: "Um elevador exclusivo só para serviços express",
+            pillar1: "Praticidade",
+            pillar2: "Rapidez",
+            pillar3: "Qualidade de Sempre",
+            feat1Title: "Praticidade",
+            feat1Desc: "Atendimento ágil com um elevador exclusivo só para serviços express na Oficina 1422.",
+            feat2Title: "Rapidez",
+            feat2Desc: "Elevador exclusivo destinado aos serviços express para agilizar o atendimento no dia a dia.",
+            feat3Title: "Qualidade de Sempre",
+            feat3Desc: "O padrão da Oficina Mecânica 1422, avaliada com 5,0 de 5 estrelas em 74 avaliações no Google Maps.",
+            phone: "(41) 98866-0131",
+            phoneRaw: "5541988660131",
+            address: "R. Clevelândia, 07 - Sítio Cercado, Curitiba - PR, 85530-000",
+            plusCode: "FP7J+97 Sítio Cercado, Curitiba - PR",
+            hours: "Fechado · Abre seg. às 08:00",
+            services: [
+                { id: "s1", title: "Serviço Express", desc: "Elevador exclusivo para trocas rápidas, óleo e diagnósticos diretos.", icon: "fa-bolt" },
+                { id: "s2", title: "Freios e Suspensão", desc: "Manutenção de pastilhas, discos, amortecedores e alinhamento.", icon: "fa-car-side" },
+                { id: "s3", title: "Troca de Óleo e Filtros", desc: "Produtos de alta performance com substituição rápida no elevador express.", icon: "fa-oil-can" },
+                { id: "s4", title: "Revisão Geral", desc: "Injeção eletrônica, correias, velas e checagem completa de segurança.", icon: "fa-gears" }
+            ],
+            reviews: [
+                { id: "r1", text: "“Nada a reclamar, indico pra quem precisar fazer qualquer serviço no seu veículo.”", rating: "5,0 ★", author: "Cliente Google" },
+                { id: "r2", text: "“Mecânicos super competentes ,muito atenciosos, bom profissionais.”", rating: "5,0 ★", author: "Cliente Satisfeito" },
+                { id: "r3", text: "“Já tinha levado meu carro em vários lugares e ninguém resolveu.”", rating: "5,0 ★", author: "Cliente Sítio Cercado" }
+            ]
+        };
+
+        let currentData = JSON.parse(JSON.stringify(defaultAppData));
+        let currentUser = null;
+        let hasOpenedEditorThisSession = false;
+
+        // Embedded Firebase configuration for Oficina Mecânica 1422
+        const firebaseConfig = {
+            apiKey: "AIzaSyD9WcBYly4EDidwKdbyDuQXGLGLt1WTtLo",
+            authDomain: "oficina-1422.firebaseapp.com",
+            databaseURL: "https://oficina-1422-default-rtdb.firebaseio.com",
+            projectId: "oficina-1422",
+            storageBucket: "oficina-1422.firebasestorage.app",
+            messagingSenderId: "908947632341",
+            appId: "1:908947632341:web:cdec37ef3f4482460f725c",
+            measurementId: "G-QXWS4R3DL6"
+        };
+
+        const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'oficina-1422';
+
+        let firebaseApp = null;
+        let auth = null;
+        let db = null;
+
+        try {
+            firebaseApp = initializeApp(firebaseConfig);
+            auth = getAuth(firebaseApp);
+            db = getFirestore(firebaseApp);
+        } catch (err) {
+            console.error("Erro ao inicializar Firebase:", err);
+        }
+
+        // LocalStorage fallback helpers
+        function loadLocalFallback() {
+            try {
+                const raw = localStorage.getItem('oficina_1422_data');
+                if (raw) {
+                    currentData = { ...defaultAppData, ...JSON.parse(raw) };
+                }
+            } catch (err) {
+                currentData = JSON.parse(JSON.stringify(defaultAppData));
+            }
+        }
+
+        function saveLocalFallback() {
+            try {
+                localStorage.setItem('oficina_1422_data', JSON.stringify(currentData));
+            } catch (err) {
+                console.warn("Não foi possível salvar no localStorage:", err);
+            }
+        }
+
+        // Show subtle non-blocking feedback message
+        function showFeedback(message, isError = false) {
+            const toast = document.getElementById('toast-feedback');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.className = `text-xs sm:text-sm font-semibold ${isError ? 'text-rose-400' : 'text-emerald-400'}`;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Persist data to Firestore (when authenticated) and localStorage fallback
+        async function persistSiteData() {
+            saveLocalFallback();
+            renderApp();
+
+            if (!db || !currentUser) {
+                showFeedback("Alterações salvas localmente neste dispositivo.");
+                return false;
+            }
+
+            try {
+                const publicDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+                await setDoc(publicDocRef, currentData, { merge: true });
+                showFeedback("Alterações salvas na nuvem com sucesso!");
+                return true;
+            } catch (err) {
+                console.error("Erro ao salvar no Firestore:", err);
+                showFeedback("Salvo localmente; verifique as regras do Firestore para sincronizar na nuvem.", true);
+                return false;
+            }
+        }
+
+        // Subscribe to real-time Firestore public settings
+        function subscribeToPublicData() {
+            if (!db) return;
+            const publicDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+            onSnapshot(
+                publicDocRef,
+                (snap) => {
+                    if (snap.exists()) {
+                        currentData = { ...defaultAppData, ...snap.data() };
+                        saveLocalFallback();
+                        renderApp();
+                    }
+                },
+                (err) => {
+                    console.warn("Escuta do Firestore indisponível no momento:", err.message);
+                }
+            );
+        }
+
+        // Render UI from currentData
+        function renderApp() {
+            const brandShort = currentData.companyName.replace(/^Oficina Mecânica\s*/i, '') || currentData.companyName;
+            document.getElementById('display-brand-name-header').textContent = brandShort;
+
+            document.getElementById('display-hero-title').textContent = currentData.heroTitle;
+            document.getElementById('display-hero-subtitle').textContent = currentData.heroSubtitle;
+            document.getElementById('display-hero-desc').textContent = currentData.heroDesc;
+            document.getElementById('display-hero-stat1').textContent = currentData.heroStat1;
+            document.getElementById('display-hero-stat2').textContent = currentData.hours;
+            document.getElementById('display-hero-stat3').textContent = currentData.phone;
+
+            document.getElementById('display-card-company-name').textContent = currentData.companyName;
+            document.getElementById('display-card-quote').textContent = currentData.expressQuote;
+            document.getElementById('display-card-pillar1').textContent = currentData.pillar1;
+            document.getElementById('display-card-pillar2').textContent = currentData.pillar2;
+            document.getElementById('display-card-pillar3').textContent = currentData.pillar3;
+            document.getElementById('display-card-address').textContent = currentData.address;
+            document.getElementById('display-card-pluscode').textContent = 'Plus Code: ' + currentData.plusCode;
+
+            document.getElementById('display-express-section-title').textContent = currentData.expressTitle;
+            document.getElementById('display-feat1-title').textContent = currentData.pillar1;
+            document.getElementById('display-feat1-desc').textContent = currentData.feat1Desc;
+            document.getElementById('display-feat2-title').textContent = currentData.pillar2;
+            document.getElementById('display-feat2-desc').textContent = currentData.feat2Desc;
+            document.getElementById('display-feat3-title').textContent = currentData.pillar3;
+            document.getElementById('display-feat3-desc').textContent = currentData.feat3Desc;
+
+            document.getElementById('display-contact-title').textContent = currentData.companyName;
+            document.getElementById('display-contact-address').textContent = currentData.address;
+            document.getElementById('display-contact-pluscode').textContent = 'Plus Code: ' + currentData.plusCode;
+            document.getElementById('display-contact-hours').textContent = currentData.hours;
+
+            const phoneDigits = (currentData.phoneRaw || currentData.phone || '').replace(/\D/g, '') || '5541988660131';
+            const phoneLink = document.getElementById('display-contact-phone-link');
+            phoneLink.textContent = currentData.phone;
+            phoneLink.href = `tel:${phoneDigits}`;
+
+            document.getElementById('display-header-phone').textContent = currentData.phone;
+            document.getElementById('display-mobile-phone').textContent = 'WhatsApp: ' + currentData.phone;
+            document.getElementById('display-footer-name').textContent = currentData.companyName;
+            document.getElementById('display-footer-address').textContent = currentData.address;
+
+            const waUrl = `https://wa.me/${phoneDigits}?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20${encodeURIComponent(currentData.companyName)}.`;
+            document.getElementById('btn-header-whatsapp').href = waUrl;
+            document.getElementById('btn-mobile-whatsapp').href = waUrl;
+            document.getElementById('btn-hero-whatsapp').href = waUrl;
+            document.getElementById('btn-floating-whatsapp').href = waUrl;
+
+            const servicesContainer = document.getElementById('services-container');
+            servicesContainer.innerHTML = currentData.services.map(s => `
+                <div class="bg-brand-card border border-brand-border rounded-2xl p-6 hover:border-brand-orange/60 transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-4">
+                        <i class="fa-solid ${s.icon || 'fa-wrench'}"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white mb-2">${s.title}</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">${s.desc}</p>
+                </div>
+            `).join('');
+
+            const reviewsContainer = document.getElementById('reviews-container');
+            reviewsContainer.innerHTML = currentData.reviews.map(r => `
+                <blockquote class="bg-brand-dark border border-brand-border rounded-2xl p-6 flex flex-col justify-between hover:border-brand-orange/70 transition-all">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-amber-400 text-sm">★★★★★</span>
+                            <span class="text-xs text-gray-400 font-medium">${r.rating}</span>
+                        </div>
+                        <p class="text-gray-100 text-sm sm:text-base leading-relaxed">${r.text}</p>
+                    </div>
+                    <footer class="mt-6 pt-4 border-t border-brand-border/70 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full gradient-orange text-white font-bold flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <span class="text-xs text-gray-400">${r.author} • Google Maps</span>
+                    </footer>
+                </blockquote>
+            `).join('');
+
+            updateFormPreview();
+        }
+
+        // Update WhatsApp message preview from contact form
+        function updateFormPreview() {
+            const name = document.getElementById('form-name').value.trim() || 'Não informado';
+            const service = document.getElementById('form-service').value;
+            const message = document.getElementById('form-message').value.trim();
+            const phoneDigits = (currentData.phoneRaw || currentData.phone || '').replace(/\D/g, '') || '5541988660131';
+
+            let text = `Olá, ${currentData.companyName}!\nMeu nome é ${name}.\nAssunto: ${service}`;
+            if (message) text += `\nDetalhes: ${message}`;
+
+            const submitBtn = document.getElementById('btn-submit-whatsapp-form');
+            submitBtn.href = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(text)}`;
+        }
+
+        // Modal helpers
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Custom confirmation modal promise
+        function askConfirmation(message) {
+            return new Promise((resolve) => {
+                const msgEl = document.getElementById('confirm-message');
+                const btnCancel = document.getElementById('btn-cancel-confirm');
+                const btnAccept = document.getElementById('btn-accept-confirm');
+                msgEl.textContent = message;
+                openModal('modal-confirm');
+
+                const cleanup = (result) => {
+                    closeModal('modal-confirm');
+                    btnCancel.removeEventListener('click', onCancel);
+                    btnAccept.removeEventListener('click', onAccept);
+                    resolve(result);
+                };
+
+                const onCancel = () => cleanup(false);
+                const onAccept = () => cleanup(true);
+
+                btnCancel.addEventListener('click', onCancel);
+                btnAccept.addEventListener('click', onAccept);
             });
-        });
+        }
 
-        // Cardápio Filtering Functionality
-        function filterMenu(category) {
-            // Update Active Button Style
-            const buttons = document.querySelectorAll('#menu-tabs button');
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-brand-terracotta', 'text-white', 'shadow-md');
-                btn.classList.add('bg-white', 'text-brand-woodDark');
+        // Populate admin editor fields
+        function populateAdminInputs() {
+            document.getElementById('edit-company-name').value = currentData.companyName;
+            document.getElementById('edit-hero-title').value = currentData.heroTitle;
+            document.getElementById('edit-hero-subtitle').value = currentData.heroSubtitle;
+            document.getElementById('edit-hero-desc').value = currentData.heroDesc;
+            document.getElementById('edit-express-title').value = currentData.expressTitle;
+            document.getElementById('edit-pillar1').value = currentData.pillar1;
+            document.getElementById('edit-pillar2').value = currentData.pillar2;
+            document.getElementById('edit-pillar3').value = currentData.pillar3;
+            document.getElementById('edit-phone').value = currentData.phone;
+            document.getElementById('edit-address').value = currentData.address;
+            document.getElementById('edit-pluscode').value = currentData.plusCode;
+            document.getElementById('edit-hours').value = currentData.hours;
+
+            const listContainer = document.getElementById('admin-services-list');
+            listContainer.innerHTML = currentData.services.map((s, idx) => `
+                <div class="bg-brand-dark p-3 rounded-xl border border-brand-border space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="text" value="${s.title}" class="srv-title font-bold text-xs bg-transparent border-b border-brand-border text-white w-full px-1 focus:outline-none" data-idx="${idx}">
+                        <button type="button" class="btn-del-service text-rose-400 text-xs px-2 py-1" data-idx="${idx}">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    <textarea class="srv-desc text-xs text-gray-300 bg-transparent border border-brand-border/60 rounded p-1.5 w-full focus:outline-none" rows="2" data-idx="${idx}">${s.desc}</textarea>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.srv-title').forEach(el => {
+                el.addEventListener('input', (e) => {
+                    const idx = Number(e.target.getAttribute('data-idx'));
+                    if (currentData.services[idx]) currentData.services[idx].title = e.target.value;
+                });
             });
 
-            event.currentTarget.classList.remove('bg-white', 'text-brand-woodDark');
-            event.currentTarget.classList.add('bg-brand-terracotta', 'text-white', 'shadow-md');
+            document.querySelectorAll('.srv-desc').forEach(el => {
+                el.addEventListener('input', (e) => {
+                    const idx = Number(e.target.getAttribute('data-idx'));
+                    if (currentData.services[idx]) currentData.services[idx].desc = e.target.value;
+                });
+            });
 
-            // Show / Hide Menu Items
-            const allItems = document.querySelectorAll('.menu-item');
-            allItems.forEach(item => {
-                if (item.classList.contains(category)) {
-                    item.classList.remove('hidden');
+            document.querySelectorAll('.btn-del-service').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    const idx = Number(e.currentTarget.getAttribute('data-idx'));
+                    currentData.services.splice(idx, 1);
+                    populateAdminInputs();
+                });
+            });
+        }
+
+        function collectAdminEditorInputs() {
+            currentData.companyName = document.getElementById('edit-company-name').value.trim() || defaultAppData.companyName;
+            currentData.heroTitle = document.getElementById('edit-hero-title').value.trim() || defaultAppData.heroTitle;
+            currentData.heroSubtitle = document.getElementById('edit-hero-subtitle').value.trim() || defaultAppData.heroSubtitle;
+            currentData.heroDesc = document.getElementById('edit-hero-desc').value.trim() || defaultAppData.heroDesc;
+            currentData.expressTitle = document.getElementById('edit-express-title').value.trim() || defaultAppData.expressTitle;
+            currentData.pillar1 = document.getElementById('edit-pillar1').value.trim() || defaultAppData.pillar1;
+            currentData.pillar2 = document.getElementById('edit-pillar2').value.trim() || defaultAppData.pillar2;
+            currentData.pillar3 = document.getElementById('edit-pillar3').value.trim() || defaultAppData.pillar3;
+            currentData.phone = document.getElementById('edit-phone').value.trim() || defaultAppData.phone;
+            currentData.phoneRaw = currentData.phone.replace(/\D/g, '') || defaultAppData.phoneRaw;
+            currentData.heroStat3 = currentData.phone;
+            currentData.address = document.getElementById('edit-address').value.trim() || defaultAppData.address;
+            currentData.plusCode = document.getElementById('edit-pluscode').value.trim() || defaultAppData.plusCode;
+            currentData.hours = document.getElementById('edit-hours').value.trim() || defaultAppData.hours;
+            currentData.heroStat2 = currentData.hours;
+        }
+
+        // Sync UI with Firebase Auth state
+        function applyAuthState(user) {
+            currentUser = user || null;
+            const adminBar = document.getElementById('admin-bar');
+
+            if (currentUser) {
+                adminBar.classList.remove('hidden');
+                closeModal('modal-login');
+                populateAdminInputs();
+                if (!hasOpenedEditorThisSession) {
+                    hasOpenedEditorThisSession = true;
+                    openModal('modal-admin-editor');
+                }
+            } else {
+                hasOpenedEditorThisSession = false;
+                adminBar.classList.add('hidden');
+                closeModal('modal-admin-editor');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLocalFallback();
+            renderApp();
+            subscribeToPublicData();
+
+            if (auth) {
+                onAuthStateChanged(auth, (user) => {
+                    applyAuthState(user);
+                });
+            }
+
+            // Form listeners
+            ['form-name', 'form-service', 'form-message'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', updateFormPreview);
+            });
+
+            // Mobile menu toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileIcon = document.getElementById('mobile-menu-icon');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    mobileBtn.setAttribute('aria-expanded', String(isHidden));
+                    if (mobileIcon) {
+                        mobileIcon.className = isHidden ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+                    }
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileBtn.setAttribute('aria-expanded', 'false');
+                        if (mobileIcon) mobileIcon.className = 'fa-solid fa-bars text-xl';
+                    });
+                });
+            }
+
+            // Open login modal (always clear inputs first)
+            const openLoginClean = () => {
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-password').value = '';
+                document.getElementById('login-error').classList.add('hidden');
+                if (currentUser) {
+                    populateAdminInputs();
+                    openModal('modal-admin-editor');
                 } else {
-                    item.classList.add('hidden');
+                    openModal('modal-login');
+                }
+            };
+
+            document.getElementById('btn-open-login').addEventListener('click', openLoginClean);
+            document.getElementById('btn-mobile-login').addEventListener('click', () => {
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+                openLoginClean();
+            });
+            document.getElementById('btn-footer-admin').addEventListener('click', openLoginClean);
+            document.getElementById('btn-close-login').addEventListener('click', () => closeModal('modal-login'));
+
+            // Firebase Email/Password Login
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value;
+                const errEl = document.getElementById('login-error');
+                const submitBtn = document.getElementById('btn-login-submit');
+
+                errEl.classList.add('hidden');
+
+                if (!auth) {
+                    errEl.textContent = 'Serviço de autenticação indisponível no momento.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                try {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    document.getElementById('login-email').value = '';
+                    document.getElementById('login-password').value = '';
+                } catch (err) {
+                    errEl.textContent = 'E-mail ou senha inválidos. Verifique suas credenciais.';
+                    errEl.classList.remove('hidden');
+                } finally {
+                    submitBtn.disabled = false;
                 }
             });
-        }
 
-        // WhatsApp Reservation Redirect
-        function handleReservation(event) {
-            event.preventDefault();
-            
-            const nome = document.getElementById('resNome').value;
-            const data = document.getElementById('resData').value;
-            const hora = document.getElementById('resHora').value;
-            const pessoas = document.getElementById('resPessoas').value;
-            const espaco = document.getElementById('resEspaco').value;
-            const obs = document.getElementById('resObs').value;
+            // Logout button
+            document.getElementById('btn-logout').addEventListener('click', async () => {
+                try {
+                    if (auth && currentUser) {
+                        await signOut(auth);
+                    }
+                } catch (err) {
+                    console.error("Erro ao sair:", err);
+                }
+                applyAuthState(null);
+            });
 
-            const mensagem = `Olá! Gostaria de fazer uma reserva no *Recôncavo Culinária*:\n\n` +
-                             `👤 *Nome:* ${nome}\n` +
-                             `📅 *Data:* ${data}\n` +
-                             `⏰ *Horário:* ${hora}\n` +
-                             `👥 *Quantidade:* ${pessoas}\n` +
-                             `🪑 *Preferência:* ${espaco}\n` +
-                             (obs ? `📝 *Obs:* ${obs}` : '');
+            // Top bar quick save & open editor
+            document.getElementById('btn-open-editor-from-bar').addEventListener('click', () => {
+                populateAdminInputs();
+                openModal('modal-admin-editor');
+            });
 
-            const whatsappUrl = `https://wa.me/5571998765432?text=${encodeURIComponent(mensagem)}`;
-            window.open(whatsappUrl, '_blank');
-        }
+            document.getElementById('btn-save-cloud').addEventListener('click', async () => {
+                await persistSiteData();
+            });
 
-        // Direct item order via WhatsApp
-        function fazerPedidoPrato(nomePrato) {
-            const mensagem = `Olá! Gostaria de consultar a disponibilidade do prato: *${nomePrato}* no *Recôncavo Culinária*.`;
-            const whatsappUrl = `https://wa.me/5571998765432?text=${encodeURIComponent(mensagem)}`;
-            window.open(whatsappUrl, '_blank');
-        }
+            // Editor modal controls
+            document.getElementById('btn-close-editor').addEventListener('click', () => closeModal('modal-admin-editor'));
 
-        // Set default date picker to tomorrow
-        document.addEventListener('DOMContentLoaded', () => {
-            const today = new Date();
-            const tomorrow = new Date(today);
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            document.getElementById('resData').value = tomorrow.toISOString().split('T')[0];
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.classList.remove('bg-brand-orange', 'text-white');
+                        b.classList.add('bg-brand-dark', 'text-gray-400');
+                    });
+                    e.currentTarget.classList.remove('bg-brand-dark', 'text-gray-400');
+                    e.currentTarget.classList.add('bg-brand-orange', 'text-white');
+
+                    const tabId = e.currentTarget.getAttribute('data-tab');
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                    document.getElementById(tabId).classList.remove('hidden');
+                });
+            });
+
+            document.getElementById('btn-add-service').addEventListener('click', () => {
+                currentData.services.push({
+                    id: 's_' + Date.now(),
+                    title: 'Novo Serviço',
+                    desc: 'Descrição detalhada do novo serviço oferecido.',
+                    icon: 'fa-wrench'
+                });
+                populateAdminInputs();
+            });
+
+            document.getElementById('btn-save-admin-changes').addEventListener('click', async () => {
+                collectAdminEditorInputs();
+                await persistSiteData();
+                closeModal('modal-admin-editor');
+            });
+
+            document.getElementById('btn-reset-defaults').addEventListener('click', async () => {
+                const confirmed = await askConfirmation('Deseja restaurar as informações originais da Oficina 1422?');
+                if (confirmed) {
+                    currentData = JSON.parse(JSON.stringify(defaultAppData));
+                    await persistSiteData();
+                    populateAdminInputs();
+                }
+            });
+
+            // Clipboard copy helpers
+            function copyText(text, msg) {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showFeedback(msg);
+            }
+
+            document.getElementById('btn-copy-address').addEventListener('click', () => {
+                copyText(currentData.address + ' | Plus Code: ' + currentData.plusCode, 'Endereço copiado para a área de transferência!');
+            });
+
+            document.getElementById('btn-copy-phone').addEventListener('click', () => {
+                copyText(currentData.phone, 'Telefone ' + currentData.phone + ' copiado!');
+            });
+
+            // Scroll reveal observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
         });
     </script>
 </body>
 </html>
+```
